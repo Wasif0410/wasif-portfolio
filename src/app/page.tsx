@@ -101,19 +101,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="skills" className="page-section section-band-ink">
+      <section id="skills" className="page-section page-section--screen section-band-ink">
         <div className="page-container">
           <Heading id="skills" tone="sun" inverted />
           <SkillsSection groups={skillGroups} />
         </div>
       </section>
 
-      <section id="education" className="page-section">
+      <section id="education" className="page-section page-section--screen">
         <div className="page-container">
           <Heading id="education" tone="tomato" />
-          {educationEntries.map((entry) => (
-            <EducationSection key={entry.school} {...entry} />
-          ))}
+          <EducationSection entries={educationEntries} />
         </div>
       </section>
 
