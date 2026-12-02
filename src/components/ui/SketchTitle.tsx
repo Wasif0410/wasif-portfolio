@@ -17,13 +17,10 @@ export function SketchTitle({
     <Tag className={`sketch-title ${sizeClass} ${className}`.trim()}>
       {lines.map((line) => (
         <span key={line} className="sketch-title-row">
-          <span className="sketch-title-depth" aria-hidden="true">
+          {/* The depth and ghost layers are CSS pseudo-elements reading data-text. */}
+          <span className="sketch-title-face" data-text={line}>
             {line}
           </span>
-          <span className="sketch-title-ghost" aria-hidden="true">
-            {line}
-          </span>
-          <span className="sketch-title-face">{line}</span>
         </span>
       ))}
     </Tag>
