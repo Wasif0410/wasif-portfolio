@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="larp-readme: a polished README front page with a logo, badges, a screenshot and checked links">
+  <rect width="800" height="480" fill="#f7f7f2"/>
+  <rect x="24" y="24" width="752" height="432" fill="#fff" stroke="#000" stroke-width="6"/>
+
+  <text x="48" y="64" fill="#555" font-family="monospace" font-size="15" font-weight="700">README.md</text>
+  <line x1="48" y1="78" x2="752" y2="78" stroke="#000" stroke-width="3"/>
+
+  <rect x="290" y="96" width="220" height="62" fill="#efefe8" stroke="#000" stroke-width="4" rx="10"/>
+  <circle cx="324" cy="127" r="16" fill="#000"/>
+  <text x="352" y="136" fill="#000" font-family="monospace" font-size="26" font-weight="900">my-app</text>
+
+  <rect x="212" y="176" width="112" height="28" fill="#000" rx="4"/>
+  <text x="224" y="196" fill="#fff" font-family="monospace" font-size="14" font-weight="800">tests passing</text>
+  <rect x="336" y="176" width="88" height="28" fill="#fff" stroke="#000" stroke-width="3" rx="4"/>
+  <text x="350" y="196" fill="#000" font-family="monospace" font-size="14" font-weight="800">MIT</text>
+  <rect x="436" y="176" width="152" height="28" fill="#fff" stroke="#000" stroke-width="3" rx="4"/>
+  <text x="448" y="196" fill="#000" font-family="monospace" font-size="14" font-weight="800">no dependencies</text>
+
+  <rect x="48" y="222" width="400" height="210" fill="#efefe8" stroke="#000" stroke-width="4"/>
+  <rect x="64" y="238" width="368" height="22" fill="#fff" stroke="#000" stroke-width="2"/>
+  <rect x="64" y="272" width="220" height="146" fill="#fff" stroke="#000" stroke-width="3"/>
+  <rect x="296" y="272" width="136" height="68" fill="#ddd" stroke="#000" stroke-width="3"/>
+  <rect x="296" y="350" width="136" height="68" fill="#ddd" stroke="#000" stroke-width="3"/>
+  <path d="M84 390l40-46 32 30 26-22 50 38" stroke="#000" stroke-width="4" fill="none" stroke-linejoin="round"/>
+
+  <text x="472" y="250" fill="#000" font-family="monospace" font-size="22" font-weight="900">## Install</text>
+  <rect x="472" y="262" width="280" height="44" fill="#000" rx="6"/>
+  <text x="488" y="290" fill="#fff" font-family="monospace" font-size="16" font-weight="700">$ npm i my-app</text>
+
+  <text x="472" y="344" fill="#555" font-family="monospace" font-size="15" font-weight="700">CHECKED</text>
+  <path d="M474 368l7 7 13-14" stroke="#000" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="504" y="376" fill="#000" font-family="monospace" font-size="17" font-weight="800">every link</text>
+  <path d="M474 400l7 7 13-14" stroke="#000" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="504" y="408" fill="#000" font-family="monospace" font-size="17" font-weight="800">every image</text>
+  <path d="M624 368l7 7 13-14" stroke="#000" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="654" y="376" fill="#000" font-family="monospace" font-size="17" font-weight="800">every claim</text>
+</svg>

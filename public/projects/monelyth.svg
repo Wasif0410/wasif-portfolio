@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Monelyth: offline personal finance with spending by category and a local AI you can ask about your money">
+  <rect width="800" height="480" fill="#f7f7f2"/>
+  <rect x="24" y="24" width="752" height="432" fill="#fff" stroke="#000" stroke-width="6"/>
+
+  <text x="48" y="76" fill="#000" font-family="monospace" font-size="34" font-weight="900">MONELYTH</text>
+  <rect x="566" y="48" width="186" height="38" fill="#000" rx="19"/>
+  <rect x="588" y="60" width="14" height="12" fill="none" stroke="#fff" stroke-width="2.5" rx="2"/>
+  <path d="M591 60v-4a4 4 0 0 1 8 0v4" stroke="#fff" stroke-width="2.5" fill="none"/>
+  <text x="612" y="73" fill="#fff" font-family="monospace" font-size="15" font-weight="800">OFFLINE ONLY</text>
+  <text x="48" y="106" fill="#555" font-family="monospace" font-size="16" font-weight="700">YOUR MONEY, ON YOUR MACHINE</text>
+
+  <rect x="48" y="126" width="360" height="232" fill="#fff" stroke="#000" stroke-width="4"/>
+  <text x="64" y="156" fill="#555" font-family="monospace" font-size="14" font-weight="700">SPENDING BY CATEGORY</text>
+  <text x="64" y="194" fill="#000" font-family="monospace" font-size="16" font-weight="800">Groceries</text>
+  <rect x="190" y="178" width="196" height="22" fill="#000"/>
+  <text x="64" y="234" fill="#000" font-family="monospace" font-size="16" font-weight="800">Rent</text>
+  <rect x="190" y="218" width="160" height="22" fill="#555"/>
+  <text x="64" y="274" fill="#000" font-family="monospace" font-size="16" font-weight="800">Transit</text>
+  <rect x="190" y="258" width="104" height="22" fill="#999"/>
+  <text x="64" y="314" fill="#000" font-family="monospace" font-size="16" font-weight="800">Eating out</text>
+  <rect x="190" y="298" width="132" height="22" fill="#ccc" stroke="#000" stroke-width="2"/>
+
+  <rect x="428" y="126" width="324" height="232" fill="#efefe8" stroke="#000" stroke-width="4"/>
+  <text x="444" y="156" fill="#555" font-family="monospace" font-size="14" font-weight="700">IMPORTED STATEMENTS</text>
+  <rect x="444" y="172" width="292" height="40" fill="#fff" stroke="#000" stroke-width="3"/>
+  <text x="458" y="198" fill="#000" font-family="monospace" font-size="15" font-weight="800">chequing.csv</text>
+  <rect x="444" y="222" width="292" height="40" fill="#fff" stroke="#000" stroke-width="3"/>
+  <text x="458" y="248" fill="#000" font-family="monospace" font-size="15" font-weight="800">visa.ofx</text>
+  <text x="444" y="294" fill="#555" font-family="monospace" font-size="14" font-weight="700">merchant names cleaned</text>
+  <text x="444" y="320" fill="#555" font-family="monospace" font-size="14" font-weight="700">duplicates skipped</text>
+
+  <rect x="48" y="374" width="704" height="58" fill="#efefe8" stroke="#000" stroke-width="4" rx="29"/>
+  <circle cx="84" cy="403" r="15" fill="#000"/>
+  <text x="77" y="409" fill="#fff" font-family="monospace" font-size="16" font-weight="900">AI</text>
+  <text x="114" y="410" fill="#000" font-family="monospace" font-size="18" font-weight="700">Where did my money go this month?</text>
+</svg>

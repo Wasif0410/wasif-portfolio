@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="My Daily Standup: goals turned into monthly, weekly and daily commitments through a private voice standup">
+  <rect width="800" height="480" fill="#f7f7f2"/>
+  <rect x="24" y="24" width="752" height="432" fill="#fff" stroke="#000" stroke-width="6"/>
+
+  <text x="48" y="76" fill="#000" font-family="monospace" font-size="32" font-weight="900">DAILY STANDUP</text>
+  <text x="48" y="106" fill="#555" font-family="monospace" font-size="16" font-weight="700">FROM YOUR OBSIDIAN GOALS</text>
+
+  <rect x="536" y="48" width="216" height="58" fill="#000" rx="29"/>
+  <rect x="566" y="62" width="16" height="26" fill="none" stroke="#fff" stroke-width="3" rx="8"/>
+  <path d="M560 80a14 14 0 0 0 28 0M574 94v6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="602" y="84" fill="#fff" font-family="monospace" font-size="17" font-weight="800">START</text>
+
+  <rect x="48" y="128" width="212" height="300" fill="#efefe8" stroke="#000" stroke-width="4"/>
+  <text x="64" y="160" fill="#555" font-family="monospace" font-size="15" font-weight="700">THIS MONTH</text>
+  <rect x="64" y="176" width="180" height="70" fill="#fff" stroke="#000" stroke-width="3"/>
+  <line x1="78" y1="198" x2="226" y2="198" stroke="#000" stroke-width="3"/>
+  <line x1="78" y1="218" x2="200" y2="218" stroke="#999" stroke-width="3"/>
+  <rect x="64" y="258" width="180" height="70" fill="#fff" stroke="#000" stroke-width="3"/>
+  <line x1="78" y1="280" x2="214" y2="280" stroke="#000" stroke-width="3"/>
+  <line x1="78" y1="300" x2="180" y2="300" stroke="#999" stroke-width="3"/>
+
+  <rect x="294" y="128" width="212" height="300" fill="#efefe8" stroke="#000" stroke-width="4"/>
+  <text x="310" y="160" fill="#555" font-family="monospace" font-size="15" font-weight="700">THIS WEEK</text>
+  <rect x="310" y="176" width="180" height="56" fill="#fff" stroke="#000" stroke-width="3"/>
+  <line x1="324" y1="204" x2="466" y2="204" stroke="#000" stroke-width="3"/>
+  <rect x="310" y="244" width="180" height="56" fill="#fff" stroke="#000" stroke-width="3"/>
+  <line x1="324" y1="272" x2="440" y2="272" stroke="#000" stroke-width="3"/>
+  <rect x="310" y="312" width="180" height="56" fill="#fff" stroke="#000" stroke-width="3"/>
+  <line x1="324" y1="340" x2="456" y2="340" stroke="#000" stroke-width="3"/>
+
+  <text x="540" y="160" fill="#555" font-family="monospace" font-size="15" font-weight="700">TODAY</text>
+  <rect x="540" y="176" width="204" height="72" fill="#fff" stroke="#000" stroke-width="4" transform="rotate(-3 642 212)"/>
+  <rect x="546" y="196" width="18" height="18" fill="none" stroke="#000" stroke-width="3" transform="rotate(-3 642 212)"/>
+  <line x1="576" y1="206" x2="726" y2="198" stroke="#000" stroke-width="3"/>
+  <rect x="540" y="264" width="204" height="72" fill="#fff" stroke="#000" stroke-width="4" transform="rotate(2 642 300)"/>
+  <rect x="548" y="282" width="18" height="18" fill="#000" stroke="#000" stroke-width="3" transform="rotate(2 642 300)"/>
+  <line x1="578" y1="292" x2="720" y2="297" stroke="#000" stroke-width="3"/>
+  <rect x="540" y="352" width="204" height="72" fill="#fff" stroke="#000" stroke-width="4" transform="rotate(-1.5 642 388)"/>
+  <rect x="547" y="371" width="18" height="18" fill="none" stroke="#000" stroke-width="3" transform="rotate(-1.5 642 388)"/>
+  <line x1="577" y1="381" x2="712" y2="378" stroke="#000" stroke-width="3"/>
+</svg>

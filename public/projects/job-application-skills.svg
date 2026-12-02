@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Job application skills: one /apply command producing a tailored resume, cover letter, form answers and tracker row">
+  <rect width="800" height="480" fill="#f7f7f2"/>
+  <rect x="24" y="24" width="752" height="432" fill="#fff" stroke="#000" stroke-width="6"/>
+
+  <rect x="24" y="24" width="752" height="44" fill="#efefe8" stroke="#000" stroke-width="6"/>
+  <circle cx="54" cy="46" r="8" fill="#fff" stroke="#000" stroke-width="3"/>
+  <circle cx="80" cy="46" r="8" fill="#fff" stroke="#000" stroke-width="3"/>
+  <circle cx="106" cy="46" r="8" fill="#fff" stroke="#000" stroke-width="3"/>
+  <text x="300" y="53" fill="#000" font-family="monospace" font-size="18" font-weight="800">claude — job-hunt</text>
+
+  <text x="48" y="112" fill="#555" font-family="monospace" font-size="18" font-weight="700">paste a job posting, then:</text>
+  <rect x="48" y="126" width="330" height="54" fill="#000" stroke="#000" stroke-width="4" rx="8"/>
+  <text x="68" y="161" fill="#fff" font-family="monospace" font-size="26" font-weight="900">&gt; /apply</text>
+
+  <text x="48" y="222" fill="#555" font-family="monospace" font-size="15" font-weight="700">YOUR PACKAGE</text>
+
+  <rect x="48" y="236" width="340" height="56" fill="#fff" stroke="#000" stroke-width="4"/>
+  <rect x="62" y="252" width="24" height="24" fill="#000" rx="4"/>
+  <path d="M67 264l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="100" y="271" fill="#000" font-family="monospace" font-size="18" font-weight="800">resume.pdf</text>
+
+  <rect x="412" y="236" width="340" height="56" fill="#fff" stroke="#000" stroke-width="4"/>
+  <rect x="426" y="252" width="24" height="24" fill="#000" rx="4"/>
+  <path d="M431 264l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="464" y="271" fill="#000" font-family="monospace" font-size="18" font-weight="800">cover-letter.pdf</text>
+
+  <rect x="48" y="306" width="340" height="56" fill="#fff" stroke="#000" stroke-width="4"/>
+  <rect x="62" y="322" width="24" height="24" fill="#000" rx="4"/>
+  <path d="M67 334l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="100" y="341" fill="#000" font-family="monospace" font-size="18" font-weight="800">form-answers.md</text>
+
+  <rect x="412" y="306" width="340" height="56" fill="#fff" stroke="#000" stroke-width="4"/>
+  <rect x="426" y="322" width="24" height="24" fill="#000" rx="4"/>
+  <path d="M431 334l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="464" y="341" fill="#000" font-family="monospace" font-size="18" font-weight="800">application.zip</text>
+
+  <rect x="48" y="378" width="704" height="56" fill="#efefe8" stroke="#000" stroke-width="4"/>
+  <text x="66" y="413" fill="#555" font-family="monospace" font-size="15" font-weight="700">TRACKER</text>
+  <line x1="160" y1="390" x2="160" y2="422" stroke="#000" stroke-width="3"/>
+  <text x="178" y="413" fill="#000" font-family="monospace" font-size="17" font-weight="800">applications.csv  +1 row</text>
+  <rect x="610" y="390" width="126" height="32" fill="#000" rx="6"/>
+  <text x="626" y="412" fill="#fff" font-family="monospace" font-size="15" font-weight="800">APPLIED</text>
+</svg>
