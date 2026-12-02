@@ -111,9 +111,7 @@ export default function Home() {
       <section id="education" className="page-section">
         <div className="page-container">
           <Heading id="education" tone="tomato" />
-          {educationEntries.map((entry) => (
-            <EducationSection key={entry.school} {...entry} />
-          ))}
+          <EducationSection entries={educationEntries} />
         </div>
       </section>
 
