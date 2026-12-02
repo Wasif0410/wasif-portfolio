@@ -31,5 +31,5 @@ src/
 public/
   company-logos/        Experience logos
   projects/             Project preview artwork
-  WasifSaeed_Updated_ML_AI_Resume.pdf
+  WasifSaeed_Resume.pdf
 ```

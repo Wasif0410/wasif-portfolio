@@ -10,7 +10,7 @@ export const profile = {
 export const links = {
   github: "https://github.com/Wasif0410",
   linkedin: "https://www.linkedin.com/in/wasif-saeed-077169203/",
-  resume: "/WasifSaeed_Updated_ML_AI_Resume.pdf",
+  resume: "/WasifSaeed_Resume.pdf",
 };
 
 export const navSections = [
