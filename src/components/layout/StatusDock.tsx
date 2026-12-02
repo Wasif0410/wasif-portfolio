@@ -2,6 +2,7 @@
 
 import { Mail, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SoundToggle } from "@/components/motion/SoundToggle";
 import { GitHubIcon, InstagramIcon, LinkedInIcon, XIcon } from "@/components/ui/BrandIcons";
 import { ToonPill } from "@/components/ui/ToonPill";
 import { links, profile } from "@/data/portfolio";
@@ -172,6 +173,7 @@ export function StatusDock() {
               >
                 <Mail aria-hidden="true" className="h-[1.125rem] w-[1.125rem]" strokeWidth={2.2} />
               </button>
+              <SoundToggle />
             </span>
           </div>
         </ToonPill>
