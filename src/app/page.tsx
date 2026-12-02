@@ -4,7 +4,7 @@ import { ExperienceTimeline } from "@/components/experience/ExperienceTimeline";
 import { Hero } from "@/components/hero/Hero";
 import { PageShell } from "@/components/layout/PageShell";
 import { Marquee } from "@/components/motion/Marquee";
-import { ProjectNotebook } from "@/components/projects/ProjectNotebook";
+import { ProjectsPreview } from "@/components/projects/ProjectsPreview";
 import { SkillsSection } from "@/components/skills/SkillsSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WritingSection } from "@/components/writing/WritingSection";
@@ -15,7 +15,6 @@ import {
   marqueeItems,
   navSections,
   profile,
-  projectNotebooks,
   skillGroups,
   type Tone,
 } from "@/data/portfolio";
@@ -89,7 +88,7 @@ export default function Home() {
         <section id="works" className="page-section">
           <div className="page-container">
             <Heading id="works" tone="mint" />
-            <ProjectNotebook notebooks={projectNotebooks} />
+            <ProjectsPreview />
           </div>
         </section>
 
