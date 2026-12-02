@@ -36,6 +36,15 @@ export function AboutBriefcaseIcon({ className }: SvgProps) {
   );
 }
 
+export function AboutFlaskIcon({ className }: SvgProps) {
+  return (
+    <svg className={className} width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <path d="M8.5 2.5h5M9.5 2.5v6L4.6 17.2a1.5 1.5 0 0 0 1.3 2.3h10.2a1.5 1.5 0 0 0 1.3-2.3L12.5 8.5v-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M6.6 13.5h8.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function AboutTravelIcon({ className }: SvgProps) {
   return (
     <svg className={className} width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -128,6 +137,7 @@ const highlightIcons = {
   location: AboutLocationIcon,
   school: AboutSchoolIcon,
   briefcase: AboutBriefcaseIcon,
+  flask: AboutFlaskIcon,
 } as const;
 
 const interestIcons = {

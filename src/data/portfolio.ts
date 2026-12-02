@@ -37,17 +37,16 @@ export const navSections = [
 ] as const;
 
 export const aboutContent = {
-  headline: "A Little About Me.",
-  headlineAccent: "Me.",
   paragraphs: [
-    "I'm a 4th-year Computer Science student at Toronto Metropolitan University, currently working at Dayforce as a Product & AI Developer Intern.",
+    "I'm a 5th-year Computer Science student at Toronto Metropolitan University. I'm currently a Software Engineering Co-op at Achievers, building Go and Python backend services, and an Undergraduate Researcher at TMU, training a small language model for collaborative programming.",
     "Right now, I'm focused on experimenting with AI and using it to create meaningful things: tools, systems, and products that are useful beyond the demo.",
   ],
   interestsNote: "What I gravitate toward outside the day-to-day grind.",
   highlights: [
     { label: "Based in", value: "Toronto, Canada", icon: "location" as const },
-    { label: "Studying", value: "4th-year CS @ TMU", icon: "school" as const },
-    { label: "Current role", value: "Product & AI Dev @ Dayforce", icon: "briefcase" as const },
+    { label: "Studying", value: "5th-year CS @ TMU", icon: "school" as const },
+    { label: "Current role", value: "SWE Co-op @ Achievers", icon: "briefcase" as const },
+    { label: "Research", value: "Small language models @ TMU", icon: "flask" as const },
   ],
   interests: [
     { label: "Traveling", icon: "travel" as const },
@@ -373,4 +372,17 @@ export const educationEntries = [
       "Korean Language",
     ],
   },
+];
+
+// Countries Wasif has travelled to; the About stat shows how many.
+export const countriesTraveled = [
+  "Pakistan",
+  "South Korea",
+  "Hong Kong",
+  "China",
+  "Japan",
+  "Saudi Arabia",
+  "USA",
+  "Canada",
+  "Mexico",
 ];

@@ -1,115 +1,69 @@
-import type { ReactNode } from "react";
-import { aboutContent, type AboutHighlight } from "@/data/portfolio";
-import { AboutQuickReadSidebar } from "@/components/about/AboutQuickReadSidebar";
-import { AboutHighlightGlyph, AboutInterestGlyph } from "@/components/about/AboutDecor";
-import { SketchSparkle, SketchTitleUnderline } from "@/components/writing/WritingDecor";
+import { AboutHighlightGlyph } from "@/components/about/AboutDecor";
+import { AboutInterests } from "@/components/about/AboutInterests";
+import { AboutStats } from "@/components/about/AboutStats";
+import { Reveal } from "@/components/motion/Reveal";
+import { SketchSparkle, SketchUnderline } from "@/components/ui/Doodles";
+import { aboutContent, countriesTraveled, experiences } from "@/data/portfolio";
+import { getContributionCount } from "@/lib/github";
 
-const BINDER_HOLES = 5;
+export async function AboutSection() {
+  const [lead, ...rest] = aboutContent.paragraphs;
+  const contributions = await getContributionCount();
 
-type AboutNotebookCardProps = {
-  label: string;
-  children: ReactNode;
-  className?: string;
-  sparkles?: boolean;
-};
-
-function AboutNotebookCard({ label, children, className = "", sparkles = false }: AboutNotebookCardProps) {
-  return (
-    <article className={`about-notebook-card ${className}`.trim()}>
-      <div className="about-notebook-binding" aria-hidden="true">
-        {Array.from({ length: BINDER_HOLES }, (_, hole) => (
-          <span key={hole} className="project-notebook-hole" />
-        ))}
-      </div>
-
-      <div className="about-notebook-body">
-        <div className="about-notebook-header">
-          <span className="about-notebook-tape">{label}</span>
-          {sparkles ? <SketchSparkle className="about-notebook-sparkle" /> : null}
-        </div>
-        {children}
-      </div>
-    </article>
-  );
-}
-
-function AboutHeadline() {
-  const accent = aboutContent.headlineAccent;
-  const lead = aboutContent.headline.slice(0, -accent.length);
+  const stats = [
+    { value: experiences.length, suffix: "", label: "roles since 2024" },
+    { value: contributions, suffix: "", label: "GitHub contributions in the last year" },
+    { value: countriesTraveled.length, suffix: "", label: "countries traveled to" },
+  ];
 
   return (
-    <h3 className="toon-heading about-headline text-3xl leading-tight sm:text-4xl md:text-[2.85rem]">
-      {lead}
-      <span className="about-headline-accent">
-        {accent}
-        <SketchTitleUnderline className="about-headline-line" />
-      </span>
-    </h3>
-  );
-}
-
-function AboutQuickRead({ highlights }: { highlights: AboutHighlight[] }) {
-  return (
-    <AboutNotebookCard label="Quick Read" className="about-notebook-card--quick-read" sparkles>
-      <ul className="about-quick-facts">
-        {highlights.map(({ label, value, icon }) => (
-          <li key={label} className="about-quick-fact">
-            <span className="about-quick-fact-icon">
-              <AboutHighlightGlyph icon={icon} />
-            </span>
-            <div className="about-quick-fact-copy">
-              <span className="about-quick-fact-label">{label}</span>
-              <span className="about-quick-fact-value">{value}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </AboutNotebookCard>
-  );
-}
-
-export function AboutSection() {
-  return (
-    <div className="about-section">
-      <div className="about-section-top">
-        <div className="about-section-main">
-          <AboutHeadline />
-
-          <div className="about-section-copy">
-            {aboutContent.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="toon-copy">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </div>
-
-        <AboutQuickReadSidebar>
-          <AboutQuickRead highlights={aboutContent.highlights} />
-        </AboutQuickReadSidebar>
-      </div>
-
-      <div className="about-section-divider" aria-hidden="true" />
-
-      <div className="about-section-interests">
-        <div className="about-interests-header">
-          <SketchSparkle className="about-interests-sparkle" />
-          <h4 className="about-interests-title">
-            Interests
-            <SketchTitleUnderline className="about-interests-line" />
-          </h4>
-        </div>
-
-        <ul className="about-interests-list">
-          {aboutContent.interests.map(({ label, icon }) => (
-            <li key={label}>
-              <span className="toon-tag about-interest-tag">
-                <AboutInterestGlyph icon={icon} className="about-interest-icon" />
-                {label}
-              </span>
-            </li>
+    <div className="about">
+      <div className="about-top">
+        <Reveal className="about-main">
+          <p className="about-lead">{lead}</p>
+          {rest.map((paragraph) => (
+            <p key={paragraph} className="toon-copy about-copy">
+              {paragraph}
+            </p>
           ))}
-        </ul>
+        </Reveal>
+
+        <Reveal variant="pop" delay={0.12} className="about-card-wrap">
+          <article className="about-card">
+            <div className="about-card-head tone-sun">
+              <span className="about-card-hole" aria-hidden="true" />
+              <h3 className="about-card-title">Quick read</h3>
+              <SketchSparkle className="about-card-sparkle" />
+            </div>
+
+            <ul className="about-facts">
+              {aboutContent.highlights.map(({ label, value, icon }) => (
+                <li key={label} className="about-fact">
+                  <span className="about-fact-icon">
+                    <AboutHighlightGlyph icon={icon} />
+                  </span>
+                  <span className="about-fact-copy">
+                    <span className="about-fact-label">{label}</span>
+                    <span className="about-fact-value">{value}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </Reveal>
+      </div>
+
+      <AboutStats stats={stats} />
+
+      <div className="about-interests">
+        <div className="about-interests-head">
+          <h3 className="about-interests-title">
+            Off the clock
+            <SketchUnderline className="about-interests-line" />
+          </h3>
+          <p className="about-interests-note">{aboutContent.interestsNote}</p>
+        </div>
+        <AboutInterests interests={aboutContent.interests} />
       </div>
     </div>
   );
