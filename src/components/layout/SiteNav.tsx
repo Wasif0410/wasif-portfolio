@@ -9,10 +9,10 @@ import { markTakeoverJump } from "@/components/motion/useSectionRevealed";
 import { navSections } from "@/data/portfolio";
 
 // Sections whose nav link always opens their own page (Writing).
-const sectionPages: Record<string, string> = {};
+const sectionPages: Record<string, string> = { writing: "/writing" };
 // Pages that belong to a section, so the nav marks that section as current
 // there (and on anything under it, e.g. /writing/some-post).
-const sectionRoutes: Record<string, string> = { works: "/projects" };
+const sectionRoutes: Record<string, string> = { writing: "/writing", works: "/projects" };
 
 const MOBILE_NAV_QUERY = "(max-width: 767px)";
 
