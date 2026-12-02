@@ -81,6 +81,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`h-full antialiased ${jetbrainsMono.variable} ${archivoBlack.variable}`}>
       <body suppressHydrationWarning className="min-h-full w-full flex flex-col">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

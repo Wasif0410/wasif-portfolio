@@ -23,6 +23,8 @@ export const marqueeItems = [
 export const links = {
   github: "https://github.com/Wasif0410",
   linkedin: "https://www.linkedin.com/in/wasif-saeed-077169203/",
+  x: "https://x.com/wasifsaeed04",
+  instagram: "https://www.instagram.com/wasif.s_/",
   resume: "/WasifSaeed_Resume.pdf",
 };
 

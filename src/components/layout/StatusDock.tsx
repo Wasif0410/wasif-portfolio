@@ -2,17 +2,23 @@
 
 import { Mail, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon, XIcon } from "@/components/ui/BrandIcons";
 import { ToonPill } from "@/components/ui/ToonPill";
 import { links, profile } from "@/data/portfolio";
 
+// "extra" links drop out of the dock on the narrowest phones (they are still
+// in the footer) so the dock stays one row with 44px tap targets.
 const dockLinks = [
-  { label: "LinkedIn", href: links.linkedin, Icon: LinkedInIcon, external: true },
-  { label: "GitHub", href: links.github, Icon: GitHubIcon, external: true },
+  { label: "LinkedIn", href: links.linkedin, Icon: LinkedInIcon, extra: false },
+  { label: "GitHub", href: links.github, Icon: GitHubIcon, extra: false },
+  { label: "X", href: links.x, Icon: XIcon, extra: true },
+  { label: "Instagram", href: links.instagram, Icon: InstagramIcon, extra: true },
 ] as const;
 
 export function StatusDock() {
   const [scrollPercent, setScrollPercent] = useState(0);
+  // The hero carries its own buttons, so the dock waits until it scrolls away.
+  const [pastHero, setPastHero] = useState(false);
   const [emailOpen, setEmailOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
@@ -31,6 +37,7 @@ export function StatusDock() {
         const scrollable = page.scrollHeight - window.innerHeight;
         const next = scrollable > 0 ? Math.round((window.scrollY / scrollable) * 100) : 0;
         setScrollPercent(Math.min(100, Math.max(0, next)));
+        setPastHero(window.scrollY > window.innerHeight * 0.6);
       });
     };
 
@@ -123,10 +130,12 @@ export function StatusDock() {
 
       <nav
         aria-label="Contact and status"
-        className="pointer-events-none fixed inset-x-0 bottom-6 z-[70] flex justify-center px-4 sm:bottom-8"
+        className="status-dock pointer-events-none fixed inset-x-0 z-[70] flex justify-center"
+        data-visible={pastHero || emailOpen}
+        inert={!(pastHero || emailOpen)}
       >
         <ToonPill variant="dock" className="pointer-events-auto">
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-3 font-mono text-[0.68rem] font-bold uppercase tracking-[0.06em] text-black sm:gap-x-5 sm:px-6 sm:text-[0.72rem]">
+          <div className="dock-row font-mono font-bold uppercase text-black">
             <a
               href={links.resume}
               target="_blank"
@@ -135,19 +144,19 @@ export function StatusDock() {
             >
               Resume
             </a>
-            <span className="toon-divider hidden h-5 sm:block" aria-hidden="true" />
-            <span className="min-w-[2rem] whitespace-nowrap text-center">{scrollPercent}%</span>
-            <span className="toon-divider hidden h-5 sm:block" aria-hidden="true" />
-            <span className="flex items-center justify-center gap-3">
-              {dockLinks.map(({ label, href, Icon, external }) => (
+            <span className="toon-divider dock-progress h-5" aria-hidden="true" />
+            <span className="dock-progress dock-percent">{scrollPercent}%</span>
+            <span className="toon-divider dock-progress h-5" aria-hidden="true" />
+            <span className="dock-icons">
+              {dockLinks.map(({ label, href, Icon, extra }) => (
                 <a
                   key={label}
                   href={href}
                   title={label}
                   aria-label={label}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noreferrer" : undefined}
-                  className="toon-icon-btn inline-flex"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`toon-icon-btn dock-icon${extra ? " dock-icon--extra" : ""}`}
                 >
                   <Icon className="h-[1.125rem] w-[1.125rem]" />
                 </a>
@@ -158,7 +167,7 @@ export function StatusDock() {
                 aria-label="Show email"
                 aria-expanded={emailOpen}
                 aria-controls="email-popover-title"
-                className={`toon-icon-btn inline-flex ${emailOpen ? "is-active" : ""}`}
+                className={`toon-icon-btn dock-icon ${emailOpen ? "is-active" : ""}`}
                 onClick={toggleEmail}
               >
                 <Mail aria-hidden="true" className="h-[1.125rem] w-[1.125rem]" strokeWidth={2.2} />
