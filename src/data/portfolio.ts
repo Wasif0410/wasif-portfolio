@@ -7,6 +7,9 @@ export const profile = {
   email: "wsaeed@torontomu.ca",
 };
 
+// The hero cycles through these once ("I build ___"), then settles on the first.
+export const heroBuilds = ["AI agents", "Go microservices", "ML models", "language models", "developer tools"] as const;
+
 export const links = {
   github: "https://github.com/Wasif0410",
   linkedin: "https://www.linkedin.com/in/wasif-saeed-077169203/",
