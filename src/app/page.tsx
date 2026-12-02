@@ -9,7 +9,16 @@ import { SiteNav } from "@/components/layout/SiteNav";
 import { SkillsSection } from "@/components/skills/SkillsSection";
 import { StatusDock } from "@/components/layout/StatusDock";
 import { WritingSection } from "@/components/writing/WritingSection";
-import { educationEntries, experiences, links, profile, projectNotebooks, skillGroups } from "@/data/portfolio";
+import {
+  educationEntries,
+  experiences,
+  links,
+  navSections,
+  profile,
+  projectNotebooks,
+  skillGroups,
+  type Tone,
+} from "@/data/portfolio";
 import { siteConfig } from "@/lib/site";
 
 const structuredData = {
@@ -45,6 +54,13 @@ const structuredData = {
   ],
 };
 
+// Section numbers and titles come from the same list the nav uses.
+function Heading({ id, tone, inverted }: { id: string; tone: Tone; inverted?: boolean }) {
+  const section = navSections.find((item) => item.id === id);
+  if (!section) return null;
+  return <SectionHeading number={section.number} title={section.label} tone={tone} inverted={inverted} />;
+}
+
 export default function Home() {
   return (
     <main className="toon-sketch-page site-shell min-h-screen w-full pb-20 text-foreground">
@@ -55,36 +71,48 @@ export default function Home() {
       <SiteNav />
       <Hero />
 
-      <section id="about" className="about-page-section page-container pb-20 pt-10 sm:pb-24 sm:pt-12 lg:pt-4">
-        <SectionHeading eyebrow="01 / About" />
-        <AboutSection />
+      <section id="about" className="page-section">
+        <div className="page-container">
+          <Heading id="about" tone="sun" />
+          <AboutSection />
+        </div>
       </section>
 
-      <section id="experience" className="page-container pb-14 pt-14">
-        <SectionHeading eyebrow="02 / Selected Experience" />
-        <ExperienceList experiences={experiences} />
+      <section id="experience" className="page-section">
+        <div className="page-container">
+          <Heading id="experience" tone="sky" />
+          <ExperienceList experiences={experiences} />
+        </div>
       </section>
 
-      <section id="works" className="page-container pb-14 pt-14">
-        <SectionHeading eyebrow="03 / Projects" />
-        <ProjectNotebook notebooks={projectNotebooks} />
+      <section id="works" className="page-section">
+        <div className="page-container">
+          <Heading id="works" tone="mint" />
+          <ProjectNotebook notebooks={projectNotebooks} />
+        </div>
       </section>
 
-      <section id="writing" className="page-container pb-16 pt-16 sm:pb-20 sm:pt-20">
-        <SectionHeading eyebrow="04 / Writing" />
-        <WritingSection />
+      <section id="writing" className="page-section">
+        <div className="page-container">
+          <Heading id="writing" tone="bubble" />
+          <WritingSection />
+        </div>
       </section>
 
-      <section id="skills" className="page-container pb-16 pt-16 sm:pb-20 sm:pt-20">
-        <SectionHeading eyebrow="05 / Technical Skills" />
-        <SkillsSection groups={skillGroups} />
+      <section id="skills" className="page-section section-band-ink">
+        <div className="page-container">
+          <Heading id="skills" tone="sun" inverted />
+          <SkillsSection groups={skillGroups} />
+        </div>
       </section>
 
-      <section id="education" className="page-container pb-14 pt-14">
-        <SectionHeading eyebrow="06 / Education" />
-        {educationEntries.map((entry) => (
-          <EducationSection key={entry.school} {...entry} />
-        ))}
+      <section id="education" className="page-section">
+        <div className="page-container">
+          <Heading id="education" tone="tomato" />
+          {educationEntries.map((entry) => (
+            <EducationSection key={entry.school} {...entry} />
+          ))}
+        </div>
       </section>
 
       <Footer />
