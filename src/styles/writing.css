@@ -1,0 +1,792 @@
+/* Writing: the /writing index (header, featured post, list) and the
+   writing cards shared with the home page. The article page is in post.css. */
+
+/* ── Cards: full-width rows with a colour sweep on hover; hovering one row
+   dims the rest. ── */
+
+.writing-list {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.writing-card--sun { --tone: var(--sun); }
+.writing-card--sky { --tone: var(--sky); }
+.writing-card--bubble { --tone: var(--bubble); }
+.writing-card--mint { --tone: var(--mint); }
+.writing-card--tomato { --tone: var(--tomato); }
+
+.writing-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1.4rem;
+  border: 3px solid #000;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+  transition:
+    transform 170ms ease,
+    box-shadow 170ms ease,
+    opacity 200ms ease;
+}
+
+.writing-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tone, var(--sun));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 380ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.writing-card--link:hover,
+.writing-card--link:focus-within {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #000;
+}
+
+.writing-card--link:hover::before,
+.writing-card--link:focus-within::before {
+  transform: scaleX(1);
+}
+
+.writing-list:has(.writing-card--link:hover) .writing-card:not(:hover) {
+  opacity: 0.55;
+}
+
+/* Coming-soon pieces: same shape, but a dashed edge and no hover, so they
+   never read as clickable. */
+.writing-card--soon {
+  border-style: dashed;
+  background: rgb(255 255 255 / 0.82);
+  box-shadow: var(--shadow-sm);
+}
+
+/* The title link is stretched over the whole card, so the card is one big
+   click target without nesting interactive elements. */
+.writing-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.writing-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.writing-card-link:focus-visible {
+  outline: none;
+}
+
+.writing-card:has(.writing-card-link:focus-visible),
+.writing-feature:has(.writing-card-link:focus-visible) {
+  outline: 3px solid #000;
+  outline-offset: 4px;
+}
+
+.writing-number {
+  color: transparent;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: 2.5rem;
+  line-height: 0.9;
+  -webkit-text-stroke: 2px #000;
+}
+
+.writing-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: #333;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.writing-draft-flag {
+  padding: 0.1rem 0.5rem;
+  border: 2px solid #000;
+  border-radius: 999px;
+  background: var(--tomato);
+  color: #000;
+}
+
+.writing-title {
+  margin: 0.45rem 0 0;
+  color: #000;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: clamp(1.35rem, 3vw, 2.15rem);
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.writing-card--link .writing-title {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.14em;
+  transition: text-decoration-color 170ms ease;
+}
+
+.writing-card--link:hover .writing-title,
+.writing-card--link:focus-within .writing-title {
+  text-decoration-color: #000;
+}
+
+.writing-excerpt {
+  max-width: 46rem;
+  margin: 0.75rem 0 0;
+}
+
+.writing-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.writing-tag {
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.writing-side {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Decorative "Read" pill; the real link is the stretched title. */
+.writing-read {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border: 3px solid #000;
+  border-radius: 999px;
+  background: #000;
+  box-shadow: var(--shadow-sm);
+  color: #fff;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 170ms ease;
+}
+
+.writing-card--link:hover .writing-read,
+.writing-card--link:focus-within .writing-read {
+  transform: translateX(4px);
+}
+
+.writing-link-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* ── Coming soon stamp ── */
+
+.writing-soon-stamp {
+  position: relative;
+  display: flex;
+  width: 6.25rem;
+  min-height: 3.1rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.45rem 0.45rem;
+  border: 2px solid #000;
+  border-radius: 0.15rem;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px #fff,
+    inset 0 0 0 2px #000,
+    3px 3px 0 #000;
+  transform: rotate(-4deg);
+}
+
+.writing-soon-tape {
+  position: absolute;
+  top: -0.36rem;
+  left: 50%;
+  width: 2rem;
+  height: 0.7rem;
+  border: 1px solid rgb(0 0 0 / 0.06);
+  background: linear-gradient(180deg, rgb(235 220 180 / 0.9) 0%, rgb(220 205 165 / 0.8) 100%);
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.writing-soon-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  color: #000;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.writing-soon-label-line {
+  display: block;
+}
+
+.writing-soon-sparkle {
+  position: absolute;
+  top: -0.65rem;
+  right: -0.2rem;
+  color: #000;
+}
+
+@media (min-width: 768px) {
+  .writing-card {
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    padding: 1.75rem 2rem;
+  }
+
+  .writing-number {
+    font-size: 3.6rem;
+  }
+
+  .writing-side {
+    justify-content: flex-end;
+  }
+}
+
+/* ── "All writing" link under the home preview ── */
+
+.writing-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.25rem;
+}
+
+/* ── /writing page header ── */
+
+.writing-page-hero {
+  position: relative;
+  overflow-x: clip;
+  padding: calc(var(--nav-height) + 3.5rem) 0 0.5rem;
+}
+
+.writing-page-intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.writing-page-kicker {
+  margin: 0;
+  transform: rotate(-4deg);
+}
+
+/* Sized so the 3D title stays inside a 320px screen. */
+.writing-page-title.sketch-title-hero {
+  margin-top: 1.1rem;
+  padding-bottom: 0.5rem;
+  font-size: clamp(2.6rem, 12vw, 8rem);
+}
+
+.writing-page-title .sketch-title-row {
+  white-space: nowrap;
+}
+
+.writing-page-lead {
+  max-width: 36rem;
+  margin: 1.1rem auto 0;
+  font-size: 1.1rem;
+}
+
+.writing-page-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.writing-page-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border: 3px solid #000;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  color: #000;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.writing-page-stat:nth-child(2) {
+  transform: rotate(2deg);
+}
+
+.writing-page-stat-value {
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0;
+}
+
+.writing-page-doodle,
+.writing-page-arrow {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .writing-page-doodle {
+    position: absolute;
+    display: block;
+    color: var(--sun);
+    pointer-events: none;
+  }
+
+  .writing-page-doodle--star {
+    top: calc(var(--nav-height) + 4rem);
+    left: max(2rem, calc(50% - 30rem));
+    width: 3.5rem;
+    transform: rotate(-12deg);
+  }
+
+  .writing-page-doodle--bolt {
+    top: calc(var(--nav-height) + 9rem);
+    right: max(2rem, calc(50% - 30rem));
+    width: 3rem;
+    color: var(--sky);
+    transform: rotate(10deg);
+  }
+
+  .writing-page-arrow {
+    position: absolute;
+    bottom: -2.5rem;
+    left: calc(50% + 9rem);
+    display: block;
+    width: 3.5rem;
+    color: #000;
+    transform: rotate(20deg);
+  }
+}
+
+.writing-page-list {
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.writing-empty {
+  text-align: center;
+}
+
+/* ── Featured post ── */
+
+.writing-feature-wrap {
+  margin-bottom: clamp(2.5rem, 6vw, 3.5rem);
+}
+
+.writing-feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 3px solid #000;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+  transition:
+    transform 170ms ease,
+    box-shadow 170ms ease;
+}
+
+.writing-feature:hover,
+.writing-feature:focus-within {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 #000;
+}
+
+.writing-feature-art {
+  position: relative;
+  display: flex;
+  min-height: 13rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2.5rem 1.5rem 2rem;
+  border-bottom: 3px solid #000;
+  background-image: radial-gradient(rgb(0 0 0 / 0.16) 1.4px, transparent 1.6px);
+  background-size: 16px 16px;
+}
+
+.writing-feature-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A paper card with the reading time, drawn when there is no cover image. */
+.writing-feature-sheet {
+  position: relative;
+  display: flex;
+  width: min(15rem, 80%);
+  flex-direction: column;
+  align-items: center;
+  padding: 1.2rem 1rem 1.4rem;
+  border: 3px solid #000;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+  color: #000;
+  text-align: center;
+  transform: rotate(-3deg);
+  transition: transform 260ms var(--ease-pop);
+}
+
+.writing-feature:hover .writing-feature-sheet,
+.writing-feature:focus-within .writing-feature-sheet {
+  transform: rotate(1deg) scale(1.03);
+}
+
+.writing-feature-sheet-kicker {
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.writing-feature-sheet-minutes {
+  margin-top: 0.4rem;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: 4.5rem;
+  line-height: 0.9;
+}
+
+.writing-feature-sheet-unit {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.writing-feature-squiggle {
+  width: 6rem;
+  margin-top: 0.6rem;
+  color: var(--tone, var(--sun));
+  filter: drop-shadow(1px 1px 0 #000);
+}
+
+.writing-feature-star {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  width: 2.6rem;
+  color: #fff;
+  transform: rotate(14deg);
+}
+
+.writing-feature-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  transform: rotate(-4deg);
+}
+
+.writing-feature-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem 1.4rem 1.6rem;
+}
+
+.writing-feature-title {
+  margin: 0.6rem 0 0;
+  color: #000;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: clamp(1.9rem, 5vw, 3.4rem);
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+.writing-feature-title .writing-card-link {
+  background-image: linear-gradient(var(--tone, var(--sun)), var(--tone, var(--sun)));
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  background-size: 0% 0.32em;
+  transition: background-size 380ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.writing-feature:hover .writing-feature-title .writing-card-link,
+.writing-feature:focus-within .writing-feature-title .writing-card-link {
+  background-size: 100% 0.32em;
+}
+
+.writing-feature-excerpt {
+  max-width: 40rem;
+  margin: 0.9rem 0 0;
+  font-size: 1.05rem;
+}
+
+.writing-feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Real links laid over the stretched title link. */
+.writing-feature-links {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 380px) {
+  .writing-feature-actions .toon-btn {
+    width: 100%;
+  }
+
+  .writing-feature-links {
+    width: 100%;
+  }
+}
+
+@media (min-width: 900px) {
+  .writing-feature {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .writing-feature-art {
+    min-height: 100%;
+    border-right: 3px solid #000;
+    border-bottom: 0;
+  }
+
+  .writing-feature-body {
+    justify-content: center;
+    padding: 2.5rem 2.75rem;
+  }
+}
+
+/* ── Archive list ── */
+
+.writing-archive-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.4rem;
+  color: #000;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.writing-archive-heading::after {
+  content: "";
+  height: 3px;
+  flex: 1;
+  border-radius: 999px;
+  background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .writing-card::before,
+  .writing-feature-title .writing-card-link {
+    transition: none;
+  }
+
+  .writing-card--link:hover,
+  .writing-card--link:focus-within,
+  .writing-feature:hover,
+  .writing-feature:focus-within,
+  .writing-feature:hover .writing-feature-sheet,
+  .writing-feature:focus-within .writing-feature-sheet,
+  .writing-card--link:hover .writing-read {
+    transform: none;
+  }
+}
+
+/* ── Phones: shorter cards and a slimmer featured post ── */
+@media (max-width: 767px) {
+  .writing-list {
+    gap: 1rem;
+  }
+
+  /* Number and Read pill / stamp share the top row instead of stacking. */
+  .writing-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "number side"
+      "main main";
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    padding: 1.05rem 1.05rem 1.15rem;
+  }
+
+  .writing-number {
+    grid-area: number;
+    font-size: 2.1rem;
+  }
+
+  .writing-main {
+    grid-area: main;
+  }
+
+  .writing-side {
+    grid-area: side;
+  }
+
+  .writing-read {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.85rem;
+  }
+
+  .writing-soon-stamp {
+    margin-top: 0;
+  }
+
+  .writing-title {
+    font-size: 1.3rem;
+  }
+
+  /* The full excerpt is one tap away; three lines are enough to scan. */
+  .writing-excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 0.55rem;
+    font-size: 0.97rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .writing-tags {
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+  }
+
+  .writing-tag {
+    font-size: 0.75rem;
+  }
+
+  .writing-more {
+    margin-top: 1.75rem;
+  }
+
+  .writing-page-hero {
+    padding-top: calc(var(--nav-height) + 2rem);
+  }
+
+  .writing-page-lead {
+    font-size: 1rem;
+  }
+
+  .writing-page-list {
+    padding-top: 2rem;
+  }
+
+  .writing-feature-wrap {
+    margin-bottom: 2rem;
+  }
+
+  .writing-feature {
+    box-shadow: var(--shadow-md);
+  }
+
+  .writing-feature-art {
+    min-height: 0;
+    padding: 2.6rem 1rem 1.25rem;
+  }
+
+  /* A cover image is absolutely placed, so it needs the box to keep a size. */
+  .writing-feature-art:has(.writing-feature-cover) {
+    aspect-ratio: 16 / 9;
+  }
+
+  .writing-feature-sheet {
+    width: min(12rem, 70%);
+    padding: 0.8rem 0.9rem 1rem;
+  }
+
+  .writing-feature-sheet-kicker {
+    font-size: 0.75rem;
+  }
+
+  .writing-feature-sheet-minutes {
+    font-size: 3.2rem;
+  }
+
+  .writing-feature-squiggle {
+    width: 4.5rem;
+    margin-top: 0.35rem;
+  }
+
+  .writing-feature-star {
+    width: 2rem;
+  }
+
+  .writing-feature-badge {
+    top: 0.75rem;
+    left: 0.75rem;
+  }
+
+  .writing-feature-body {
+    padding: 1.15rem 1.05rem 1.3rem;
+  }
+
+  .writing-feature-title {
+    font-size: 1.75rem;
+  }
+
+  .writing-feature-excerpt {
+    font-size: 1rem;
+  }
+
+  .writing-feature-actions {
+    gap: 0.6rem;
+    margin-top: 1.15rem;
+  }
+}

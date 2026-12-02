@@ -1,0 +1,325 @@
+/* Hero: animated sketch name, "I build ___" line, CTAs and draggable stickers. */
+
+:root {
+  --marquee-height: 3.75rem;
+}
+
+.hero-drawing-layer {
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.hero-sketch-canvas {
+  mix-blend-mode: multiply;
+}
+
+.hero-section {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: calc(100svh - var(--marquee-height));
+  place-items: center;
+  overflow: hidden;
+  padding: calc(var(--nav-height) + 2.5rem) 1rem 3rem;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  max-width: 80rem;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.hero-badge-row {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 1.6rem;
+}
+
+.hero-status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #19a35b;
+  box-shadow: 0 0 0 2px #000;
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+/* ── Name ── */
+
+.hero-title {
+  width: 100%;
+  max-width: 980px;
+}
+
+.hero-title-row {
+  white-space: nowrap;
+}
+
+.hero-letter {
+  position: relative;
+  display: inline-block;
+  cursor: default;
+  user-select: none;
+}
+
+.hero-letter .sketch-title-face {
+  display: block;
+}
+
+/* ── Role, "I build" line and intro ── */
+
+.hero-info {
+  display: grid;
+  width: 100%;
+  max-width: 820px;
+  gap: 0.9rem;
+  margin: 1.4rem auto 0;
+  text-align: center;
+}
+
+.hero-role {
+  font-size: 0.75rem;
+}
+
+.hero-divider {
+  display: none;
+}
+
+.hero-builds {
+  margin: 0;
+  color: #000;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.hero-builds-slot {
+  display: inline-grid;
+  overflow: hidden;
+  padding: 0.02em 0.16em 0.06em;
+  vertical-align: bottom;
+  text-align: left;
+}
+
+.hero-builds-slot .marker-swipe {
+  inset: 50% 0 6% 0;
+}
+
+.hero-builds-sizer,
+.hero-builds-word {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.hero-builds-sizer {
+  visibility: hidden;
+}
+
+.hero-builds-word {
+  display: block;
+}
+
+.hero-intro {
+  max-width: 30rem;
+  margin: 0.55rem auto 0;
+  font-size: 0.95rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.9rem;
+}
+
+@media (min-width: 640px) {
+  .hero-section {
+    padding-inline: 1.5rem;
+  }
+
+  .hero-info {
+    grid-template-columns: minmax(0, 200px) 3px minmax(0, 1fr);
+    align-items: start;
+    gap: 2.25rem;
+    text-align: left;
+  }
+
+  .hero-role {
+    justify-self: end;
+    padding-top: 0.45rem;
+    text-align: right;
+  }
+
+  .hero-divider {
+    display: block;
+    align-self: stretch;
+    min-height: 3rem;
+  }
+
+  .hero-intro {
+    margin-inline: 0;
+    font-size: 1rem;
+  }
+}
+
+/* ── Draggable stickers ── */
+
+.hero-stickers {
+  position: absolute;
+  inset: calc(var(--nav-height) + 0.5rem) 0.5rem 0.5rem;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-sticker {
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.hero-sticker:active {
+  cursor: grabbing;
+}
+
+.hero-sticker .sticker {
+  padding: 0.45rem 0.8rem;
+  font-size: 0.68rem;
+}
+
+.hero-doodle {
+  display: block;
+  width: 3.1rem;
+  height: 3.1rem;
+  filter: drop-shadow(3px 3px 0 #000);
+}
+
+.hero-doodle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-doodle--sun { color: var(--sun); }
+.hero-doodle--tomato { color: var(--tomato); }
+.hero-doodle--sky { color: var(--sky); }
+
+/* Phones: four labels in the corners, doodles stay out of the way. */
+.hero-sticker--ai { top: 0.25rem; left: 0.25rem; }
+.hero-sticker--now { top: 0.25rem; right: 0.25rem; }
+.hero-sticker--rag { bottom: 0.5rem; left: 0.5rem; }
+.hero-sticker--city { bottom: 0.5rem; right: 0.5rem; }
+.hero-sticker--star,
+.hero-sticker--smile,
+.hero-sticker--bolt {
+  display: none;
+}
+
+.hero-drag-hint {
+  display: none;
+}
+
+/* Tablets: corners plus two doodles beside the name. */
+@media (min-width: 640px) {
+  .hero-sticker .sticker {
+    padding: 0.5rem 0.95rem;
+    font-size: 0.74rem;
+  }
+
+  .hero-sticker--ai { top: 1rem; left: 1.5rem; }
+  .hero-sticker--now { top: 1rem; right: 1.5rem; }
+  .hero-sticker--rag { bottom: 1rem; left: 1.75rem; }
+  .hero-sticker--city { bottom: 1rem; right: 1.75rem; }
+
+  .hero-sticker--star,
+  .hero-sticker--bolt {
+    display: block;
+  }
+
+  .hero-sticker--star { top: 40%; left: 1.25rem; }
+  .hero-sticker--bolt { top: 46%; right: 1.25rem; }
+}
+
+/* Desktop: stickers spread through the side margins. */
+@media (min-width: 1100px) {
+  .hero-doodle {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .hero-sticker .sticker {
+    font-size: 0.8rem;
+  }
+
+  .hero-sticker--ai { top: 20%; left: 6%; }
+  .hero-sticker--now { top: 15%; right: 6%; }
+  .hero-sticker--rag { top: auto; bottom: 22%; left: 8%; }
+  .hero-sticker--city { top: auto; bottom: 18%; right: 7%; }
+  .hero-sticker--star { top: 44%; left: 3%; }
+  .hero-sticker--bolt { top: 46%; right: 3%; }
+
+  .hero-sticker--smile {
+    display: block;
+    top: 4%;
+    right: 26%;
+  }
+
+  .hero-drag-hint {
+    position: absolute;
+    top: calc(20% + 3.2rem);
+    left: calc(6% + 1.5rem);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.25rem;
+    margin: 0;
+    color: #333;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    font-style: italic;
+    font-weight: 700;
+    pointer-events: none;
+  }
+
+  /* Flipped so the arrowhead points up and back at the sticker above. */
+  .hero-drag-arrow {
+    width: 2.25rem;
+    height: auto;
+    margin-top: -1.5rem;
+    color: #000;
+    transform: scale(-1, -1) rotate(-15deg);
+  }
+}
+
+/* Touch screens: no pencil canvas (HeroDrawingLayer skips it too) and the
+   stickers let a thumb scroll straight past them. */
+@media (hover: none) and (pointer: coarse) {
+  .hero-sketch-canvas {
+    display: none;
+  }
+
+  .hero-sticker {
+    cursor: default;
+    touch-action: pan-y;
+  }
+}
+
+/* Phones: keep the corner stickers and status badge at a readable 12px. */
+@media (max-width: 639px) {
+  .hero-sticker .sticker {
+    font-size: 0.75rem;
+  }
+
+  .hero-badge-row .toon-badge {
+    font-size: 0.75rem;
+  }
+}

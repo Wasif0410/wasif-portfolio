@@ -1,0 +1,167 @@
+/* Footer: closing marquee, the "Let's build" panel and the meta row. */
+
+.site-footer {
+  padding-bottom: 7rem;
+}
+
+.footer-closer {
+  display: flex;
+  justify-content: center;
+  padding: clamp(3.5rem, 8vw, 5.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+}
+
+.footer-panel {
+  width: 100%;
+  max-width: 46rem;
+  padding: 2.75rem 1.25rem 2.5rem;
+  border: 3px solid #000;
+  border-radius: 1.25rem;
+  background:
+    repeating-linear-gradient(180deg, transparent 0, transparent 31px, rgb(0 0 0 / 0.05) 32px),
+    #fff;
+  box-shadow: 8px 8px 0 #000;
+  text-align: center;
+}
+
+.footer-title {
+  padding-bottom: 0;
+}
+
+/* Sized so "Let's Build" and "The Future" each stay on one line, down to 320px. */
+.footer-title.sketch-title-sm {
+  padding-inline: 0.25rem;
+  font-size: clamp(1.8rem, 9vw, 5rem);
+  line-height: 0.9;
+}
+
+.footer-title .sketch-title-row {
+  white-space: nowrap;
+}
+
+.footer-title.sketch-title-sm .sketch-title-face {
+  -webkit-text-stroke: 2.5px #000;
+}
+
+.footer-title .sketch-title-row + .sketch-title-row {
+  margin-top: 0.05em;
+}
+
+.footer-tagline {
+  max-width: 24rem;
+  margin: 1.6rem auto 0;
+  color: #444;
+  font-size: 1.02rem;
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-social {
+  display: inline-flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #000;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  color: #000;
+  transition:
+    transform 140ms var(--ease-pop),
+    box-shadow 140ms ease;
+}
+
+.footer-social:hover {
+  transform: translate(-2px, -2px) rotate(-8deg);
+  box-shadow: 4px 4px 0 #000;
+}
+
+.footer-social:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #000;
+}
+
+.footer-social:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 3px solid #000;
+  color: #555;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.footer-meta p {
+  margin: 0;
+}
+
+.footer-status {
+  color: #000;
+  text-transform: uppercase;
+}
+
+.footer-top {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  color: #000;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.footer-top:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.footer-top:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .site-footer {
+    padding-bottom: 7.5rem;
+  }
+
+  .footer-panel {
+    padding: 3.5rem 2.5rem 3rem;
+  }
+
+  .footer-meta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-top {
+    align-self: auto;
+  }
+}

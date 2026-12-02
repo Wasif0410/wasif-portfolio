@@ -1,0 +1,107 @@
+/* Page sections, colour bands and the section headings. */
+
+:root {
+  /* 3rem floor on phones; 9vw takes over from ~535px, so tablets and up are unchanged. */
+  --section-pad: clamp(3rem, 9vw, 6.5rem);
+}
+
+.page-section {
+  position: relative;
+  padding-block: var(--section-pad);
+}
+
+/* A full-bleed inverted band (black paper, cream ink) to break up the scroll. */
+.section-band-ink {
+  border-block: 3px solid #000;
+  background-color: #0d0d0d;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 38px 38px;
+  color: #fdfdf8;
+}
+
+/* ── Section heading ── */
+
+.section-heading {
+  margin-bottom: clamp(1.5rem, 4.5vw, 3.25rem);
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem 1.2rem;
+}
+
+.section-heading-number {
+  display: inline-flex;
+  width: clamp(2.6rem, 5vw, 3.4rem);
+  height: clamp(2.6rem, 5vw, 3.4rem);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #000;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  color: #000;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(0.8rem, 1.4vw, 1rem);
+  font-weight: 800;
+}
+
+.section-heading-title {
+  margin: 0;
+  color: #fdfdf8;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  /* The minimum keeps "EXPERIENCE" plus its number sticker inside a 320px screen. */
+  font-size: clamp(1.85rem, 8.6vw, 5rem);
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  -webkit-text-stroke: 3px #000;
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 #000;
+}
+
+.section-heading-rule {
+  height: 4px;
+  margin-top: 1rem;
+  border-radius: 999px;
+  background: #000;
+  transform-origin: left center;
+}
+
+.section-heading--inverted .section-heading-number {
+  box-shadow: 3px 3px 0 #fdfdf8;
+}
+
+.section-heading--inverted .section-heading-title {
+  color: var(--sun);
+  text-shadow: 5px 5px 0 #fdfdf8;
+}
+
+.section-heading--inverted .section-heading-rule {
+  background: #fdfdf8;
+}
+
+@media (max-width: 639px) {
+  .section-heading-title {
+    -webkit-text-stroke-width: 2px;
+    text-shadow: 3px 3px 0 #000;
+  }
+
+  .section-heading--inverted .section-heading-title {
+    text-shadow: 3px 3px 0 #fdfdf8;
+  }
+}
+
+/* Short sections (Skills, Education) fill at least one screen, so when a comic
+   takeover lands the visitor at the start of one, the next section isn't
+   already peeking in and firing its own effect straight after. */
+.page-section--screen {
+  /* Tall enough that, once a takeover moves the section under the nav, the
+     next section starts below the screen (lvh: also with the mobile toolbar
+     hidden), so the two effects never fire back to back. */
+  min-height: calc(100svh - var(--nav-height));
+  min-height: 100lvh;
+}
