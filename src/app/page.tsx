@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { AboutSection } from "@/components/about/AboutSection";
 import { EducationSection } from "@/components/education/EducationSection";
 import { ExperienceTimeline } from "@/components/experience/ExperienceTimeline";
@@ -7,7 +9,7 @@ import { Marquee } from "@/components/motion/Marquee";
 import { ProjectsPreview } from "@/components/projects/ProjectsPreview";
 import { SkillsSection } from "@/components/skills/SkillsSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { WritingSection } from "@/components/writing/WritingSection";
+import { WritingList } from "@/components/writing/WritingList";
 import {
   educationEntries,
   experiences,
@@ -18,7 +20,20 @@ import {
   skillGroups,
   type Tone,
 } from "@/data/portfolio";
+import { getListedPosts } from "@/lib/posts";
 import { siteConfig } from "@/lib/site";
+
+// How many pieces the home page previews before "All writing".
+const HOME_WRITING_COUNT = 3;
+
+// The newest posts, keeping one slot for a coming-soon piece when there is one.
+function homeWritingPosts() {
+  const listed = getListedPosts();
+  const readable = listed.filter((post) => post.hasPage);
+  const upcoming = listed.filter((post) => !post.hasPage);
+  const readableSlots = HOME_WRITING_COUNT - Math.min(1, upcoming.length);
+  return [...readable.slice(0, readableSlots), ...upcoming].slice(0, HOME_WRITING_COUNT);
+}
 
 const currentRole = experiences.find((experience) => experience.year.includes("Present"));
 
@@ -95,7 +110,13 @@ export default function Home() {
         <section id="writing" className="page-section">
           <div className="page-container">
             <Heading id="writing" tone="bubble" />
-            <WritingSection />
+            <WritingList posts={homeWritingPosts()} />
+            <div className="writing-more">
+              <Link href="/writing" className="toon-btn toon-btn--sun">
+                All writing
+                <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2.6} />
+              </Link>
+            </div>
           </div>
         </section>
 
