@@ -332,7 +332,7 @@ export const educationEntries = [
     country: "Canada",
     degree: "Bachelor of Science in Computer Science, Co-op",
     yearRange: "2022 – 2027",
-    highlights: ["CGPA: 3.89 / 4.33"],
+    highlights: ["CGPA: 3.87 / 4.33", "Dean's List"],
     coursework: [
       "Data Structures & Algorithms",
       "Operating Systems",
