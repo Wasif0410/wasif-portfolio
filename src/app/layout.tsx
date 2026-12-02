@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo_Black, JetBrains_Mono } from "next/font/google";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -80,7 +81,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`h-full antialiased ${jetbrainsMono.variable} ${archivoBlack.variable}`}>
       <body suppressHydrationWarning className="min-h-full w-full flex flex-col">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );
