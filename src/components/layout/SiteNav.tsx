@@ -1,7 +1,18 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
+import { m, useScroll, useSpring } from "motion/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { markTakeoverJump } from "@/components/motion/useSectionRevealed";
 import { navSections } from "@/data/portfolio";
+
+// Sections whose nav link always opens their own page (Writing).
+const sectionPages: Record<string, string> = {};
+// Pages that belong to a section, so the nav marks that section as current
+// there (and on anything under it, e.g. /writing/some-post).
+const sectionRoutes: Record<string, string> = { works: "/projects" };
 
 const MOBILE_NAV_QUERY = "(max-width: 767px)";
 
@@ -21,7 +32,9 @@ function resolveActiveSection(sections: HTMLElement[], sectionIds: string[], nav
     return sectionIds[0];
   }
 
-  const activationLine = navHeight + 16;
+  // Generous enough that a section landed on by an anchor jump (which leaves
+  // its top a little below the nav) already counts as current.
+  const activationLine = navHeight + 64;
   let currentId: string = sectionIds[0];
 
   for (const section of sections) {
@@ -40,9 +53,32 @@ export function SiteNav() {
   const navRef = useRef<HTMLElement>(null);
   const pendingSectionRef = useRef<string | null>(null);
 
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 34, restDelta: 0.001 });
+
+  // On the home page the nav scroll-spies its sections; on any other page it
+  // links back to them and marks the page's own section as active.
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  // A section's page and anything under it (e.g. /writing and /writing/some-post).
+  const pageSectionId = Object.keys(sectionRoutes).find(
+    (id) => pathname === sectionRoutes[id] || pathname.startsWith(`${sectionRoutes[id]}/`),
+  );
+  const currentId = isHome ? activeId : (pageSectionId ?? "");
+
+  // Sections with a page of their own (Writing) always open that page;
+  // the rest scroll on the home page or link back to it.
+  const hrefFor = (id: string) => {
+    if (sectionPages[id]) return sectionPages[id];
+    if (isHome) return `#${id}`;
+    // Already on this section's own page (e.g. Projects on /projects): stay there.
+    if (id === pageSectionId) return sectionRoutes[id];
+    return `/#${id}`;
+  };
+
   const visibleSections = navSections.slice(1);
-  const isAtIntro = activeId === "top";
-  const activeSection = visibleSections.find(({ id }) => id === activeId);
+  const isAtIntro = isHome && currentId === "top";
+  const activeSection = visibleSections.find(({ id }) => id === currentId);
 
   const getNavHeight = useCallback(() => navRef.current?.getBoundingClientRect().height ?? 44, []);
 
@@ -55,36 +91,50 @@ export function SiteNav() {
       setActiveId(id);
       setMenuOpen(false);
 
+      // Land on the heading, just below the nav.
+      const anchor = target.querySelector<HTMLElement>(".section-heading-row") ?? target;
       const navHeight = getNavHeight();
-      const targetTop = window.scrollY + target.getBoundingClientRect().top - navHeight;
+      const gap = anchor === target ? 0 : 12;
+      const targetTop = window.scrollY + anchor.getBoundingClientRect().top - navHeight - gap;
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const top = Math.max(0, Math.min(targetTop, maxScroll));
+
+      // Only the destination's comic takeover should play on the way there.
+      markTakeoverJump(id);
 
       window.scrollTo({ top, behavior: "smooth" });
       window.history.replaceState(null, "", `#${id}`);
 
+      let cleared = false;
       const clearPending = () => {
+        if (cleared) return;
+        cleared = true;
         pendingSectionRef.current = null;
       };
 
       if ("onscrollend" in window) {
         window.addEventListener("scrollend", clearPending, { once: true });
-      } else {
-        setTimeout(clearPending, 700);
       }
+      // Fallback for browsers without scrollend, and in case it never fires.
+      window.setTimeout(clearPending, 1500);
     },
     [getNavHeight],
   );
 
   const handleNavClick = useCallback(
     (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+      setMenuOpen(false);
+      // Page links (Writing), and every link off the home page, navigate normally.
+      if (sectionPages[id] || !isHome) return;
       event.preventDefault();
       scrollToSection(id);
     },
-    [scrollToSection],
+    [isHome, scrollToSection],
   );
 
   useEffect(() => {
+    if (!isHome) return;
+
     const sectionIds = navSections.map(({ id }) => id);
     const sections = sectionIds
       .map((id) => document.getElementById(id))
@@ -110,7 +160,7 @@ export function SiteNav() {
       window.removeEventListener("scroll", updateActiveSection);
       window.removeEventListener("resize", updateActiveSection);
     };
-  }, [getNavHeight]);
+  }, [getNavHeight, isHome]);
 
   useEffect(() => {
     const navList = navListRef.current;
@@ -181,15 +231,15 @@ export function SiteNav() {
             {menuOpen ? (
               <div id="mobile-nav-menu" className="toon-nav-mobile-panel" role="menu">
                 {visibleSections.map(({ id, label, number }) => {
-                  const isActive = activeId === id;
+                  const isActive = currentId === id;
 
                   return (
-                    <a
+                    <Link
                       key={id}
-                      href={`#${id}`}
+                      href={hrefFor(id)}
                       role="menuitem"
                       aria-current={isActive ? "page" : undefined}
-                      className={`toon-nav-mobile-link ${isActive ? "is-active" : ""}`}
+                      className={`toon-nav-mobile-link ${isActive ? "is-active" : ""}${sectionPages[id] ? " toon-nav-link--page" : ""}`}
                       onClick={(event) => handleNavClick(event, id)}
                     >
                       <span className="toon-nav-number">{number}</span>
@@ -197,7 +247,10 @@ export function SiteNav() {
                         /
                       </span>
                       <span className="toon-nav-label">{label}</span>
-                    </a>
+                      {sectionPages[id] ? (
+                        <ArrowUpRight aria-hidden="true" className="toon-nav-page-icon" strokeWidth={2.6} />
+                      ) : null}
+                    </Link>
                   );
                 })}
               </div>
@@ -206,28 +259,40 @@ export function SiteNav() {
 
           <ul ref={navListRef} className="toon-nav-list">
             {visibleSections.map(({ id, label, number }) => {
-              const isActive = activeId === id;
+              const isActive = currentId === id;
 
               return (
                 <li key={id}>
-                  <a
-                    href={`#${id}`}
+                  <Link
+                    href={hrefFor(id)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`toon-nav-link ${isActive ? "is-active" : ""}`}
+                    className={`toon-nav-link ${isActive ? "is-active" : ""}${sectionPages[id] ? " toon-nav-link--page" : ""}`}
                     onClick={(event) => handleNavClick(event, id)}
                   >
+                    {isActive ? (
+                      <m.span
+                        layoutId="nav-active-pill"
+                        className="toon-nav-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        aria-hidden="true"
+                      />
+                    ) : null}
                     <span className="toon-nav-number">{number}</span>
                     <span className="toon-nav-sep" aria-hidden="true">
                       /
                     </span>
                     <span className="toon-nav-label">{label}</span>
-                  </a>
+                    {sectionPages[id] ? (
+                      <ArrowUpRight aria-hidden="true" className="toon-nav-page-icon" strokeWidth={2.6} />
+                    ) : null}
+                  </Link>
                 </li>
               );
             })}
           </ul>
         </nav>
       </div>
+      <m.div className="site-nav-progress" style={{ scaleX: progress }} aria-hidden="true" />
     </header>
   );
 }
