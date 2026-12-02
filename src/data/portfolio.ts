@@ -190,6 +190,8 @@ export const experiences = [
   },
 ];
 
+export type Tone = "sun" | "tomato" | "sky" | "mint" | "bubble";
+
 export const projectNotebooks = [
   {
     id: "ai-ml",
