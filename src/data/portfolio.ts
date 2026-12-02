@@ -66,57 +66,6 @@ export const aboutContent = {
 export type AboutHighlight = (typeof aboutContent.highlights)[number];
 export type AboutInterest = (typeof aboutContent.interests)[number];
 
-export type WritingLink = {
-  label: string;
-  href: string;
-  icon: "github" | "medium";
-};
-
-export type WritingEntry = {
-  titleLead: string;
-  titleRest: string;
-  date: string;
-  excerpt: string;
-  tags: string[];
-  href?: string;
-  links?: WritingLink[];
-};
-
-export const writingEntries: WritingEntry[] = [
-  {
-    titleLead: "Where AI Agents",
-    titleRest: " Break",
-    date: "2026",
-    excerpt:
-      "An independent study testing a frontier agent (Gemini 3.5 Flash) on five realistic SaaS revenue-ops tasks — where it passed just 2 of 15 trials, nailing ~95% of each job before breaking on the final 5% that actually matters.",
-    tags: ["AI Agents", "Agent Benchmarking", "RevOps"],
-    links: [
-      { label: "GitHub", href: "https://github.com/Wasif0410/Where-AI-Agents-Break", icon: "github" },
-      {
-        label: "Medium",
-        href: "https://medium.com/@wasifsaeed0410/where-ai-agents-break-0337a7507a7e",
-        icon: "medium",
-      },
-    ],
-  },
-  {
-    titleLead: "Frontier Coding Agents",
-    titleRest: ": 3D Front-End Test",
-    date: "2026",
-    excerpt:
-      "We tested Claude Fable 5, Opus 4.8, ChatGPT 5.5, and Composer 2.5 on the same 3D front-end brief — comparing layout fidelity, component structure, polish, and how each agent handled real shipping constraints.",
-    tags: ["LLM Benchmark", "Front-End", "Model Comparison"],
-  },
-  {
-    titleLead: "ChatGPT in Academia",
-    titleRest: ": 2022 - 2026",
-    date: "2022 - 2026",
-    excerpt:
-      "A look at how perspectives on ChatGPT in academia have changed from its release to now: from uncertainty around cheating and policy to a more practical conversation about learning, research, productivity, and responsible AI use.",
-    tags: ["AI in Education", "ChatGPT", "Academic Research"],
-  },
-];
-
 export const experiences = [
   {
     year: "Sep 2026 - Present",
