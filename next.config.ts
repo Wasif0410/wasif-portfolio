@@ -12,6 +12,12 @@ const nextConfig: NextConfig = {
         destination: "https://wasifsaeed.com/:path*",
         permanent: true,
       },
+      // The old resume file name, so links already shared still work.
+      {
+        source: "/WasifSaeed_Updated_ML_AI_Resume.pdf",
+        destination: "/WasifSaeed_Resume.pdf",
+        permanent: true,
+      },
     ];
   },
 };
