@@ -3,6 +3,7 @@ import { EducationSection } from "@/components/education/EducationSection";
 import { ExperienceList } from "@/components/experience/ExperienceList";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/hero/Hero";
+import { Marquee } from "@/components/motion/Marquee";
 import { ProjectNotebook } from "@/components/projects/ProjectNotebook";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SiteNav } from "@/components/layout/SiteNav";
@@ -13,6 +14,7 @@ import {
   educationEntries,
   experiences,
   links,
+  marqueeItems,
   navSections,
   profile,
   projectNotebooks,
@@ -70,6 +72,7 @@ export default function Home() {
       />
       <SiteNav />
       <Hero />
+      <Marquee items={marqueeItems} tone="tone-sun" />
 
       <section id="about" className="page-section">
         <div className="page-container">
