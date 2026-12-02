@@ -1,6 +1,6 @@
 import { AboutSection } from "@/components/about/AboutSection";
 import { EducationSection } from "@/components/education/EducationSection";
-import { ExperienceList } from "@/components/experience/ExperienceList";
+import { ExperienceTimeline } from "@/components/experience/ExperienceTimeline";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/hero/Hero";
 import { Marquee } from "@/components/motion/Marquee";
@@ -23,6 +23,8 @@ import {
 } from "@/data/portfolio";
 import { siteConfig } from "@/lib/site";
 
+const currentRole = experiences.find((experience) => experience.year.includes("Present"));
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -41,10 +43,7 @@ const structuredData = {
     "@type": "CollegeOrUniversity",
     name: entry.school,
   })),
-  worksFor: {
-    "@type": "Organization",
-    name: "Dayforce",
-  },
+  ...(currentRole ? { worksFor: { "@type": "Organization", name: currentRole.company } } : {}),
   knowsAbout: [
     "Artificial intelligence",
     "Software development",
@@ -84,7 +83,7 @@ export default function Home() {
       <section id="experience" className="page-section">
         <div className="page-container">
           <Heading id="experience" tone="sky" />
-          <ExperienceList experiences={experiences} />
+          <ExperienceTimeline items={experiences} />
         </div>
       </section>
 
