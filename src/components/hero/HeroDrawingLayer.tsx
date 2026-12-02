@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { isCoarsePointer } from "@/lib/useCoarsePointer";
 
 type Point = { x: number; y: number; pressure: number };
 type Stroke = {
@@ -65,6 +66,9 @@ export function HeroDrawingLayer({ children }: HeroDrawingLayerProps) {
     if (!container || !canvas) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Touch screens: a finger moving over the hero is a scroll, not a pencil,
+    // so skip the canvas (and its sizing and listeners) entirely.
+    if (isCoarsePointer()) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -261,7 +265,17 @@ export function HeroDrawingLayer({ children }: HeroDrawingLayerProps) {
         drawPencilStroke(activeStrokeRef.current, now, true);
       }
 
-      frameRef.current = requestAnimationFrame(render);
+      // Idle once every stroke has faded: no frame loop runs while nobody is
+      // drawing (or after the hero has scrolled away). Input restarts it.
+      if (strokesRef.current.length > 0 || activeStrokeRef.current) {
+        frameRef.current = requestAnimationFrame(render);
+      } else {
+        frameRef.current = 0;
+      }
+    };
+
+    const wake = () => {
+      if (frameRef.current === 0) frameRef.current = requestAnimationFrame(render);
     };
 
     const isInside = (clientX: number, clientY: number) => {
@@ -285,7 +299,19 @@ export function HeroDrawingLayer({ children }: HeroDrawingLayerProps) {
       }
     };
 
+    // Draggable stickers opt out, so moving one never leaves a pencil trail.
+    const isNoDrawTarget = (event: PointerEvent) =>
+      event.target instanceof Element && event.target.closest("[data-no-draw]") !== null;
+
     const onPointerMove = (event: PointerEvent) => {
+      // Hybrid laptops: a finger on the touchscreen scrolls, it never draws.
+      if (event.pointerType === "touch") return;
+      if (isNoDrawTarget(event)) {
+        endStroke();
+        pointerRef.current.inside = false;
+        return;
+      }
+
       updateRect();
 
       const samples =
@@ -299,6 +325,8 @@ export function HeroDrawingLayer({ children }: HeroDrawingLayerProps) {
         handlePointerSample(sample.clientX, sample.clientY);
       }
 
+      if (sawInside) wake();
+
       if (!sawInside && pointerRef.current.inside) {
         endStroke();
       }
@@ -307,10 +335,12 @@ export function HeroDrawingLayer({ children }: HeroDrawingLayerProps) {
     };
 
     const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType === "touch" || isNoDrawTarget(event)) return;
       updateRect();
       if (!isInside(event.clientX, event.clientY)) return;
       handlePointerSample(event.clientX, event.clientY);
       pointerRef.current.inside = true;
+      wake();
     };
 
     const onPointerUp = () => {
@@ -324,7 +354,7 @@ export function HeroDrawingLayer({ children }: HeroDrawingLayerProps) {
     };
 
     resize();
-    frameRef.current = requestAnimationFrame(render);
+    frameRef.current = 0;
 
     const observer = new ResizeObserver(resize);
     observer.observe(container);
@@ -347,7 +377,7 @@ export function HeroDrawingLayer({ children }: HeroDrawingLayerProps) {
   }, []);
 
   return (
-    <div ref={containerRef} className="hero-drawing-layer relative min-h-screen w-full">
+    <div ref={containerRef} className="hero-drawing-layer relative w-full">
       <canvas
         ref={canvasRef}
         className="hero-sketch-canvas pointer-events-none absolute inset-0 z-[1]"
