@@ -374,3 +374,16 @@ export const educationEntries = [
     ],
   },
 ];
+
+// Countries Wasif has travelled to; the About stat shows how many.
+export const countriesTraveled = [
+  "Pakistan",
+  "South Korea",
+  "Hong Kong",
+  "China",
+  "Japan",
+  "Saudi Arabia",
+  "USA",
+  "Canada",
+  "Mexico",
+];
