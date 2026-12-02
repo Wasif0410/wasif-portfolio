@@ -1,0 +1,348 @@
+/* About: intro copy, quick-read ID card, count-up stats and interest stickers. */
+
+.about {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.about-top {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.about-lead {
+  margin: 0;
+  max-width: 44rem;
+  color: #000;
+  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.about-copy {
+  max-width: 42rem;
+  margin: 1.15rem 0 0;
+  font-size: 1.05rem;
+}
+
+/* ── Quick-read ID card ── */
+
+.about-card-wrap {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.about-card {
+  border: 3px solid #000;
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+  transform: rotate(1.25deg);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.about-card:hover {
+  transform: rotate(0deg) translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #000;
+}
+
+.about-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 3px solid #000;
+}
+
+.about-card-hole {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex-shrink: 0;
+  border: 3px solid #000;
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.about-card-title {
+  margin: 0;
+  color: #000;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-card-sparkle {
+  width: 1.15rem;
+  height: auto;
+  margin-left: auto;
+  color: #000;
+}
+
+.about-facts {
+  display: grid;
+  margin: 0;
+  padding: 0.35rem 1.1rem 0.9rem;
+  list-style: none;
+}
+
+.about-fact {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 0;
+  border-bottom: 2px dashed rgb(0 0 0 / 0.18);
+}
+
+.about-fact:last-child {
+  border-bottom: 0;
+}
+
+.about-fact-icon {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid #000;
+  border-radius: 0.6rem;
+  background: var(--paper);
+  color: #000;
+}
+
+.about-fact-copy {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.about-fact-label {
+  color: #555;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-fact-value {
+  color: #000;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ── Stats ── */
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.15rem 1rem 1.05rem;
+  border: 3px solid #000;
+  border-radius: 0.9rem;
+  box-shadow: var(--shadow-md);
+}
+
+.about-stat-value {
+  color: #000;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.about-stat-label {
+  color: #000;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+/* ── Interests ── */
+
+.about-interests-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.about-interests-title {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  color: #000;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.about-interests-line {
+  position: absolute;
+  right: 0;
+  bottom: -0.45rem;
+  left: 0;
+  color: #000;
+}
+
+.about-interests-note {
+  margin: 0;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+.about-interests-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-interest {
+  padding: 0.55rem 0.85rem;
+  cursor: default;
+  font-size: 0.72rem;
+}
+
+.about-interest-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* Fills the row whether there are two, three or four stats. */
+@media (min-width: 768px) {
+  .about-stats {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-top {
+    grid-template-columns: minmax(0, 1.55fr) minmax(19rem, 1fr);
+    align-items: start;
+    gap: 3.5rem;
+  }
+
+  .about-card-wrap {
+    justify-self: end;
+  }
+}
+
+/* Phones: tighter copy, a compact ID card, stats that fill the grid and
+   smaller interest stickers, so About reads in about two screens. */
+@media (max-width: 639px) {
+  .about {
+    gap: 2rem;
+  }
+
+  .about-top {
+    gap: 1.5rem;
+  }
+
+  .about-lead {
+    font-size: 1.08rem;
+    line-height: 1.5;
+  }
+
+  .about-copy {
+    margin-top: 0.85rem;
+    font-size: 1rem;
+  }
+
+  .about-card {
+    box-shadow: var(--shadow-md);
+    transform: rotate(0.75deg);
+  }
+
+  .about-card-head {
+    padding: 0.6rem 0.9rem;
+  }
+
+  .about-facts {
+    padding: 0.2rem 0.9rem 0.5rem;
+  }
+
+  .about-fact {
+    gap: 0.75rem;
+    padding: 0.55rem 0;
+  }
+
+  .about-fact-icon {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .about-fact-label {
+    font-size: 0.75rem;
+  }
+
+  .about-fact-value {
+    font-size: 0.95rem;
+  }
+
+  .about-stats {
+    gap: 0.75rem;
+  }
+
+  /* An odd last stat spans the row as a slim strip instead of leaving a hole. */
+  .about-stat:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .about-stat {
+    gap: 0.35rem;
+    padding: 0.85rem 0.85rem 0.8rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .about-stat-value {
+    font-size: 1.85rem;
+  }
+
+  .about-stat-label {
+    font-size: 0.75rem;
+  }
+
+  .about-interests-head {
+    margin-bottom: 1rem;
+  }
+
+  .about-interests-note {
+    font-size: 0.9rem;
+  }
+
+  .about-interests-list {
+    gap: 0.5rem;
+  }
+
+  .about-interest {
+    padding: 0.4rem 0.65rem;
+    border-width: 2.5px;
+    box-shadow: var(--shadow-sm);
+    font-size: 0.75rem;
+  }
+}

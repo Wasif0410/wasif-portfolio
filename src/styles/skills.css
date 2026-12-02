@@ -1,0 +1,213 @@
+/* Skills: cream sticker sheets on the ink band, each with a coloured shadow. */
+
+.skills {
+  display: grid;
+  gap: 2rem;
+}
+
+.skill-sheet {
+  --tone: var(--sun);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 3px solid #fdfdf8;
+  border-radius: 1rem;
+  background: #fdfdf8;
+  box-shadow: 7px 7px 0 var(--tone);
+  color: #000;
+}
+
+.skill-sheet--sun { --tone: var(--sun); }
+.skill-sheet--mint { --tone: var(--mint); }
+.skill-sheet--bubble { --tone: var(--bubble); }
+
+.skill-sheet-head {
+  margin: 0;
+  border-bottom: 3px solid #000;
+  color: #000;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  line-height: 1.1;
+}
+
+.skill-sheet-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+/* Accordion button, phones only (see the media queries below). */
+.skill-sheet-toggle {
+  display: none;
+  width: 100%;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem 0.7rem 1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skill-sheet-toggle:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: -6px;
+  border-radius: 0.6rem;
+}
+
+.skill-sheet-toggle-end {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.skill-sheet-chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 220ms var(--ease-pop);
+}
+
+.skill-sheet-toggle[aria-expanded="true"] .skill-sheet-chevron {
+  transform: rotate(180deg);
+}
+
+.skill-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.skill-panel-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.skill-sheet-count {
+  display: inline-flex;
+  min-width: 2.1rem;
+  height: 2.1rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid #000;
+  border-radius: 999px;
+  background: #fff;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.skill-chips {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 1.25rem;
+  list-style: none;
+}
+
+.skill-chip {
+  padding: 0.38rem 0.85rem;
+  border: 2px solid #000;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  cursor: default;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: background-color 140ms ease;
+}
+
+.skill-chip:hover {
+  background: var(--tone);
+}
+
+@media (max-width: 767px) {
+  .skills {
+    gap: 1rem;
+  }
+
+  .skill-sheet {
+    box-shadow: 5px 5px 0 var(--tone);
+  }
+
+  .skill-sheet-head {
+    border-bottom: 0;
+    font-size: 1.2rem;
+  }
+
+  .skill-sheet-title {
+    display: none;
+  }
+
+  .skill-sheet-toggle {
+    display: flex;
+  }
+
+  .skill-sheet-count {
+    min-width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  /* Folded sheets: zero-height row, out of the tab order and a11y tree. */
+  .skill-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 300ms ease,
+      visibility 0s linear 300ms;
+  }
+
+  .skill-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 300ms ease,
+      visibility 0s linear 0s;
+  }
+
+  .skill-panel-inner {
+    display: block;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .skill-chips {
+    gap: 0.45rem;
+    padding: 0.95rem 0.95rem 1.05rem;
+    border-top: 3px solid #000;
+  }
+
+  .skill-chip {
+    padding: 0.32rem 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-panel,
+  .skill-panel[data-open="true"],
+  .skill-sheet-chevron {
+    transition: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1.75rem;
+  }
+}
