@@ -1,0 +1,219 @@
+/* Full-screen comic section takeover ("POW!", "WHAM!" ...) played by
+   SectionTakeover as the visitor arrives in each home section, plus the sound
+   effects toggle in the status dock. Decorative only: never takes clicks. */
+
+.takeover {
+  /* Burst width: big on desktop, nearly full width on phones, capped by height
+     so it still fits a short landscape phone. */
+  --tk-burst-w: min(82vw, 36rem, 110vh);
+  --tk-panel: var(--sun);
+  --tk-burst: var(--tomato);
+  --tk-ink: #000;
+  --tk-shadow: #000;
+  --tk-dot: rgb(0 0 0 / 0.2);
+  --tk-stroke: 3px;
+
+  position: fixed;
+  inset: 0;
+  /* Above the page, below the nav (60), the status dock (70) and the email
+     popover (75-80). */
+  z-index: 55;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+}
+
+.tk-panel-tone-sun { --tk-panel: var(--sun); }
+.tk-panel-tone-tomato { --tk-panel: var(--tomato); }
+.tk-panel-tone-sky { --tk-panel: var(--sky); }
+.tk-panel-tone-mint { --tk-panel: var(--mint); }
+.tk-panel-tone-bubble { --tk-panel: var(--bubble); }
+
+.tk-burst-tone-sun { --tk-burst: var(--sun); }
+.tk-burst-tone-tomato { --tk-burst: var(--tomato); }
+.tk-burst-tone-sky { --tk-burst: var(--sky); }
+.tk-burst-tone-mint { --tk-burst: var(--mint); }
+.tk-burst-tone-bubble { --tk-burst: var(--bubble); }
+
+/* Into the black Skills band: a dark panel drawn in cream ink. */
+.takeover--inverted {
+  --tk-panel: #141414;
+  --tk-ink: #fdfdf8;
+  --tk-shadow: #fdfdf8;
+  --tk-dot: rgb(253 253 248 / 0.2);
+}
+
+/* The panel: section colour + halftone dots, skewed slightly, much wider than
+   the screen so its slanted edges stay off-screen while it covers it. */
+.tk-panel {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -35vw;
+  width: 170vw;
+  background:
+    radial-gradient(circle, var(--tk-dot) 1.7px, transparent 2.1px) 0 0 / 11px 11px,
+    var(--tk-panel);
+  box-shadow:
+    inset 5px 0 0 var(--tk-ink),
+    inset -5px 0 0 var(--tk-ink);
+}
+
+/* Zig-zag "panel cut" edges: ink teeth pointing out of each side. */
+.tk-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: conic-gradient(from 225deg at 100% 50%, var(--tk-ink) 90deg, transparent 0) 0 0 / 14px 28px repeat-y;
+}
+
+.tk-edge--leading {
+  left: 100%;
+}
+
+.tk-edge--trailing {
+  right: 100%;
+  transform: scaleX(-1);
+}
+
+/* Focus lines, centred on the burst and bigger than any screen. */
+.tk-lines {
+  position: absolute;
+  left: calc(50% - 100vmax);
+  top: calc(50% - 50vmax);
+  width: 200vmax;
+  height: 100vmax;
+}
+
+.tk-lines svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tk-lines path {
+  fill: var(--tk-ink);
+}
+
+/* The starburst and its word, centred on screen. */
+.tk-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--tk-burst-w);
+  height: calc(var(--tk-burst-w) * 2 / 3);
+  margin-left: calc(var(--tk-burst-w) / -2);
+  margin-top: calc(var(--tk-burst-w) / -3);
+  transform-origin: 54% 49%;
+}
+
+.tk-burst-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tk-burst-shadow {
+  fill: var(--tk-shadow);
+}
+
+.tk-burst-shape {
+  fill: var(--tk-burst);
+  stroke: #000;
+  stroke-width: var(--tk-stroke);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.tk-word {
+  position: absolute;
+  left: 54%;
+  top: 49%;
+  display: flex;
+  color: #fff;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 4px #000;
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 #000;
+  transform: translate(-50%, -50%) rotate(-6deg);
+}
+
+.tk-word--short { font-size: calc(var(--tk-burst-w) * 0.24); }
+.tk-word--mid { font-size: calc(var(--tk-burst-w) * 0.205); }
+.tk-word--long { font-size: calc(var(--tk-burst-w) * 0.18); }
+
+.tk-letter {
+  display: inline-block;
+}
+
+@media (max-width: 639px) {
+  /* Phones are tall and narrow: let the burst use nearly the full width
+     (still capped by height for landscape). */
+  .takeover {
+    --tk-burst-w: min(92vw, 110vh);
+    --tk-stroke: 2.5px;
+  }
+
+  .tk-panel {
+    box-shadow:
+      inset 4px 0 0 var(--tk-ink),
+      inset -4px 0 0 var(--tk-ink);
+  }
+
+  .tk-edge {
+    width: 10px;
+    background-size: 10px 20px;
+  }
+
+  .tk-word {
+    -webkit-text-stroke-width: 2.5px;
+    text-shadow: 4px 4px 0 #000;
+  }
+}
+
+/* ── Sections waiting for their takeover ──
+   Only while the takeover system runs on the client (SectionTakeover adds the
+   class to <html> after mount), so server HTML, no-JS visitors, crawlers and
+   reduced-motion visitors always see everything. Opacity only: layout, height
+   and keyboard focus are untouched. */
+html.takeover-on section.page-section[data-takeover-state="pending"] > .page-container {
+  opacity: 0;
+}
+
+/* ── Sound effects toggle (status dock) ── */
+
+/* A full 44px tap target around the 18px icon, without changing the dock's
+   layout: negative margins hand the extra space back. */
+.sfx-toggle {
+  width: 44px;
+  height: 44px;
+  margin: -13px -10px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Reduced motion: no takeover at all (the script renders none either), so the
+   sound toggle has nothing to do. */
+@media (prefers-reduced-motion: reduce) {
+  .takeover,
+  .sfx-toggle {
+    display: none !important;
+  }
+
+  html.takeover-on section.page-section[data-takeover-state="pending"] > .page-container {
+    opacity: 1 !important;
+  }
+}

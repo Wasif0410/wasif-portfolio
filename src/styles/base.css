@@ -1,0 +1,563 @@
+/* Tokens, base elements and the shared cartoon primitives. */
+:root {
+  --background: #f7f7f2;
+  --foreground: #050505;
+  --soft: #333333;
+  --muted: #555555;
+  --accent: #000000;
+  --orange: #222222;
+  --panel: #ffffff;
+  --paper: #f7f7f2;
+  --ink: #000000;
+
+  /* Cartoon flats. Every one of them keeps black text above 8:1 contrast. */
+  --sun: #ffd43b;
+  --tomato: #ff7a59;
+  --sky: #7cc8ff;
+  --mint: #7ee2b0;
+  --bubble: #ff9fcb;
+
+  --shadow-sm: 2px 2px 0 #000;
+  --shadow-md: 4px 4px 0 #000;
+  --shadow-lg: 6px 6px 0 #000;
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nav-height: 2.75rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --nav-height: 3rem;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-orange: var(--orange);
+  --color-panel: var(--panel);
+  --color-sun: var(--sun);
+  --color-tomato: var(--tomato);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-bubble: var(--bubble);
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 3.25rem;
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(0, 0, 0, 0.14);
+  color: var(--foreground);
+}
+
+/* ── Page shell ── */
+
+.toon-sketch-page {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--foreground);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.toon-sketch-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.09) 1px, transparent 1px);
+  background-size: 38px 38px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.toon-sketch-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0px,
+    transparent 10px,
+    rgba(0, 0, 0, 0.07) 11px,
+    rgba(0, 0, 0, 0.07) 12px
+  );
+  mask-image: radial-gradient(circle at center, transparent 50%, black 92%);
+  -webkit-mask-image: radial-gradient(circle at center, transparent 50%, black 92%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.site-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .page-container {
+    padding-inline: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-container {
+    padding-inline: 2rem;
+  }
+}
+
+/* ── Sketch title (3D extruded hand-drawn text) ── */
+
+.sketch-title {
+  position: relative;
+  margin-inline: auto;
+  max-width: 100%;
+  padding-inline: 1rem;
+  padding-bottom: 1rem;
+  text-align: center;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 0.88;
+  color: #000;
+}
+
+.sketch-title-hero {
+  font-size: clamp(3.5rem, 13vw, 10rem);
+}
+
+.sketch-title-sm {
+  font-size: clamp(2.25rem, 7vw, 4.5rem);
+  line-height: 0.92;
+}
+
+.sketch-title-row {
+  position: relative;
+  display: block;
+  isolation: isolate;
+}
+
+.sketch-title-row + .sketch-title-row {
+  margin-top: 0.08em;
+}
+
+.sketch-title-face {
+  display: block;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+/* Front face — white fill with thick black outline */
+.sketch-title-face {
+  position: relative;
+  z-index: 3;
+  color: #fdfdf8;
+  -webkit-text-stroke: 3px #000;
+  paint-order: stroke fill;
+}
+
+/* 3D extruded depth — drawn from data-text, so the word exists once in the page */
+.sketch-title-face::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  color: #000;
+  -webkit-text-stroke: 0;
+  text-shadow:
+    1px 1px 0 #000,
+    2px 2px 0 #000,
+    3px 3px 0 #000,
+    4px 4px 0 #000,
+    5px 5px 0 #000,
+    6px 6px 0 #000,
+    7px 7px 0 #000,
+    8px 8px 0 #000,
+    9px 9px 0 #000,
+    10px 10px 0 #000,
+    11px 11px 0 #000,
+    12px 12px 0 #000;
+}
+
+/* Ghost outline — offset duplicate for hand-drawn feel */
+.sketch-title-face::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #000;
+  paint-order: stroke fill;
+  transform: translate(-2px, 1px) rotate(-0.4deg);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.sketch-title-sm .sketch-title-face {
+  -webkit-text-stroke: 2px #000;
+}
+
+.sketch-title-sm .sketch-title-face::before {
+  text-shadow:
+    1px 1px 0 #000,
+    2px 2px 0 #000,
+    3px 3px 0 #000,
+    4px 4px 0 #000,
+    5px 5px 0 #000,
+    6px 6px 0 #000,
+    7px 7px 0 #000,
+    8px 8px 0 #000;
+}
+
+.sketch-title-sm .sketch-title-face::after {
+  -webkit-text-stroke: 1px #000;
+  transform: translate(-1px, 1px) rotate(-0.3deg);
+}
+
+@media (min-width: 1024px) {
+  .sketch-title-hero .sketch-title-face::before {
+    text-shadow:
+      1px 1px 0 #000,
+      2px 2px 0 #000,
+      3px 3px 0 #000,
+      4px 4px 0 #000,
+      5px 5px 0 #000,
+      6px 6px 0 #000,
+      7px 7px 0 #000,
+      8px 8px 0 #000,
+      9px 9px 0 #000,
+      10px 10px 0 #000,
+      11px 11px 0 #000,
+      12px 12px 0 #000,
+      13px 13px 0 #000,
+      14px 14px 0 #000,
+      15px 15px 0 #000,
+      16px 16px 0 #000;
+  }
+}
+
+/* ── Badge, label, copy ── */
+
+.toon-badge {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.4rem 1rem;
+  border: 3px solid #000;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 #000;
+  transform: translate(-1.5px, -1.5px);
+}
+
+.hero-badge-row {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.toon-label {
+  font-family: var(--font-mono), monospace;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #000;
+  letter-spacing: 0.08em;
+}
+
+.toon-copy {
+  color: #111;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* ── Pills & cards ── */
+
+.toon-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: #000;
+  border: 3px solid #000;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.toon-card {
+  background: #fff;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.toon-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #000;
+}
+
+
+.toon-tag {
+  display: inline-block;
+  border: 2px solid #000;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 2px 2px 0 #000;
+}
+
+/* ── Dividers & rules ── */
+
+.toon-divider {
+  width: 3px;
+  background: #000;
+  transform: rotate(1deg);
+  flex-shrink: 0;
+}
+
+.toon-rule {
+  height: 3px;
+  width: 100%;
+  background: #000;
+  transform: rotate(-0.3deg);
+}
+
+
+/* ── Section headings ── */
+
+.toon-section-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #000;
+}
+
+.toon-heading {
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #000;
+}
+
+/* ── Links ── */
+
+.toon-link {
+  color: #000;
+  border-bottom: 3px solid #000;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+
+.toon-link:hover {
+  opacity: 0.65;
+}
+
+.toon-link:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 4px;
+}
+
+.toon-icon-btn {
+  color: #000;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+
+.toon-icon-btn:hover {
+  opacity: 0.6;
+}
+
+.toon-icon-btn:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 4px;
+}
+
+@keyframes status-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes scroll-breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ── Accessibility helpers ── */
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border: 3px solid #000;
+  border-radius: 999px;
+  background: var(--sun);
+  box-shadow: var(--shadow-sm);
+  color: #000;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+  transition: transform 150ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: none;
+}
+
+/* ── Buttons ── */
+
+.toon-btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border: 3px solid #000;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+  color: #000;
+  cursor: pointer;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+
+.toon-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000;
+}
+
+.toon-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.toon-btn:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 4px;
+}
+
+.toon-btn--ink {
+  background: #000;
+  color: #fff;
+}
+
+.toon-btn--ink:hover {
+  background: #1d1d1d;
+}
+
+.toon-btn--sun {
+  background: var(--sun);
+}
+
+/* ── Stickers ── */
+
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border: 3px solid #000;
+  border-radius: 0.6rem;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+  color: #000;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tone-sun { background-color: var(--sun); }
+.tone-tomato { background-color: var(--tomato); }
+.tone-sky { background-color: var(--sky); }
+.tone-mint { background-color: var(--mint); }
+.tone-bubble { background-color: var(--bubble); }
+.tone-paper { background-color: #fff; }
+
+/* ── Highlighter mark drawn behind a word ── */
+
+.marker {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.marker-swipe {
+  position: absolute;
+  inset: 52% -0.12em 4% -0.12em;
+  z-index: -1;
+  border-radius: 0.2em 0.35em 0.25em 0.4em;
+  background: var(--sun);
+  transform-origin: left center;
+}
+
+/* ── Global motion safety ── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
