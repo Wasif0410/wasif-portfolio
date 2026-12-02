@@ -1,0 +1,671 @@
+/* Projects: filter chips, the bento grid (768px+), the swipe carousel
+   (under 768px, see CAROUSEL_QUERY in projectMeta.ts), the home "See all"
+   link and the /projects page header. */
+
+.projects {
+  /* How far the carousel and chip row bleed past .page-container's padding. */
+  --project-bleed: 1rem;
+}
+
+@media (min-width: 640px) {
+  .projects {
+    --project-bleed: 3rem;
+  }
+}
+
+.project-filters {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.9rem;
+}
+
+.project-filter {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  flex: none;
+  align-items: center;
+  gap: 0.55rem;
+  isolation: isolate;
+  padding: 0.45rem 0.65rem 0.45rem 1rem;
+  border: 3px solid #000;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  color: #000;
+  cursor: pointer;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.project-filter:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.project-filter:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #000;
+}
+
+.project-filter:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+.project-filter-pill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--sun);
+}
+
+.project-filter-count {
+  display: inline-flex;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.3rem;
+  border: 2px solid #000;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.64rem;
+}
+
+.project-filter.is-active .project-filter-count {
+  background: #000;
+  color: #fff;
+}
+
+/* ── Grid ── */
+
+.project-track {
+  position: relative;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-cell {
+  display: flex;
+}
+
+.project-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border: 3px solid #000;
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+  transition:
+    transform 170ms ease,
+    box-shadow 170ms ease;
+}
+
+.project-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 #000;
+}
+
+.project-preview {
+  position: relative;
+  padding: 1.4rem 1.4rem 1.25rem;
+  border-bottom: 3px solid #000;
+}
+
+.project-window {
+  overflow: hidden;
+  border: 3px solid #000;
+  border-radius: 0.7rem;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-1.2deg);
+  transition: transform 240ms var(--ease-pop);
+}
+
+.project-card:hover .project-window {
+  transform: rotate(0.6deg) scale(1.03);
+}
+
+.project-window-bar {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.4rem 0.55rem;
+  border-bottom: 2.5px solid #000;
+  background: #fff;
+}
+
+.project-window-bar span {
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 2px solid #000;
+  border-radius: 999px;
+}
+
+.project-window-bar span:nth-child(1) { background: var(--tomato); }
+.project-window-bar span:nth-child(2) { background: var(--sun); }
+.project-window-bar span:nth-child(3) { background: var(--mint); }
+
+.project-window-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+}
+
+/* Wide figures (plots) are shown whole on white instead of cropped. */
+.project-window-img.is-contain {
+  object-fit: contain;
+  background: #fff;
+}
+
+.project-category {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+  transform: rotate(3deg);
+}
+
+.project-status {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  background: #000;
+  color: #fff;
+  font-size: 0.6rem;
+  transform: rotate(-3deg);
+}
+
+.project-status::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--sun);
+  animation: status-pulse 1.6s ease-in-out infinite;
+}
+
+.project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem 1.3rem 1.4rem;
+}
+
+.project-title {
+  margin: 0;
+  color: #000;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.project-description {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.project-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-tool {
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.project-link-arrow {
+  transition: transform 160ms ease;
+}
+
+.project-link:hover .project-link-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ── Phones: one swipeable row instead of a long stack ──
+   The track bleeds to the screen edges so the next card peeks in, snaps card
+   by card, and keeps room above and below for the cards' offset shadows. */
+
+@media (max-width: 767.98px) {
+  .project-filters {
+    flex-wrap: nowrap;
+    margin: 0 calc(-1 * var(--project-bleed)) 0.9rem;
+    padding: 0.35rem var(--project-bleed) 0.6rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--project-bleed);
+    scrollbar-width: none;
+  }
+
+  .project-filters::-webkit-scrollbar,
+  .project-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-track {
+    container-type: inline-size;
+    margin-inline: calc(-1 * var(--project-bleed));
+    padding: 0.35rem var(--project-bleed) 0.9rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--project-bleed);
+    scrollbar-width: none;
+  }
+
+  .project-track:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: -3px;
+  }
+
+  .project-grid {
+    display: flex;
+    width: max-content;
+    gap: 0.9rem;
+  }
+
+  .project-cell {
+    width: min(85cqw, 22rem);
+    scroll-snap-align: start;
+  }
+
+  .project-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-md);
+  }
+
+  .project-preview {
+    padding: 0.95rem 1rem 0.85rem;
+  }
+
+  .project-body {
+    gap: 0.65rem;
+    padding: 0.95rem 1rem 1.05rem;
+  }
+
+  .project-title {
+    font-size: 1.3rem;
+  }
+
+  .project-description {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+
+  .project-tool {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.6rem;
+  }
+}
+
+/* ── Carousel controls (phones only) ── */
+
+.project-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+
+.project-carousel-btn {
+  display: inline-grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
+  border: 3px solid #000;
+  border-radius: 999px;
+  background: var(--sun);
+  box-shadow: var(--shadow-sm);
+  color: #000;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    opacity 140ms ease;
+}
+
+.project-carousel-btn:active:not([aria-disabled="true"]) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #000;
+}
+
+.project-carousel-btn[aria-disabled="true"] {
+  background: #fff;
+  box-shadow: none;
+  cursor: default;
+  opacity: 0.4;
+}
+
+.project-carousel-btn:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+.project-carousel-status {
+  display: flex;
+  min-width: 6rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.project-carousel-count {
+  margin: 0;
+  color: #000;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-carousel-bar {
+  display: block;
+  width: 6rem;
+  height: 0.6rem;
+  overflow: hidden;
+  border: 2px solid #000;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.project-carousel-bar > span {
+  display: block;
+  height: 100%;
+  border-right: 2px solid #000;
+  background: var(--mint);
+  transition: width 220ms ease;
+}
+
+/* ── "See all projects" under the home preview ── */
+
+.projects-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.4rem;
+}
+
+.projects-more-arrow {
+  transition: transform 160ms ease;
+}
+
+.projects-more-link:hover .projects-more-arrow {
+  transform: translateX(3px);
+}
+
+/* ── Lead card (768px+) ──
+   ProjectGrid gives the first card a shape that keeps every row full
+   (see leadClasses). Wide shapes lay the card out side by side. */
+
+@media (min-width: 768px) {
+  .project-carousel-controls {
+    display: none;
+  }
+
+  .projects-more {
+    margin-top: 2.25rem;
+  }
+
+  .project-cell--lead .project-title {
+    font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  }
+
+  .project-cell--lead .project-description {
+    font-size: 1.05rem;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-cell--md-wide {
+    grid-column: span 2;
+  }
+
+  .project-cell--md-wide .project-card {
+    flex-direction: row;
+  }
+
+  .project-cell--md-wide .project-preview {
+    display: flex;
+    flex: 0 0 50%;
+    align-items: center;
+    border-right: 3px solid #000;
+    border-bottom: 0;
+  }
+
+  /* In the side-by-side shapes the preview is a flex row; without this the
+     window shrinks to the image's intrinsic size (small for SVGs). */
+  .project-cell--lead .project-window {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Undo the tablet shape before applying the desktop one. */
+  .project-cell--md-wide {
+    grid-column: auto;
+  }
+
+  .project-cell--md-wide .project-card {
+    flex-direction: column;
+  }
+
+  .project-cell--md-wide .project-preview {
+    display: block;
+    flex: none;
+    border-right: 0;
+    border-bottom: 3px solid #000;
+  }
+
+  .project-cell--lg-square {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .project-cell--lg-square .project-preview {
+    padding: 2rem 2.25rem 1.75rem;
+  }
+
+  .project-cell--lg-wide {
+    grid-column: span 2;
+  }
+
+  .project-cell--lg-banner {
+    grid-column: span 3;
+  }
+
+  .project-cell--lg-wide .project-card,
+  .project-cell--lg-banner .project-card {
+    flex-direction: row;
+  }
+
+  .project-cell--lg-wide .project-preview,
+  .project-cell--lg-banner .project-preview {
+    display: flex;
+    align-items: center;
+    border-right: 3px solid #000;
+    border-bottom: 0;
+  }
+
+  .project-cell--lg-wide .project-preview {
+    flex: 0 0 50%;
+  }
+
+  .project-cell--lg-banner .project-preview {
+    flex: 0 0 56%;
+    padding: 2rem 2.5rem;
+  }
+
+  .project-cell--lg-banner .project-body {
+    justify-content: center;
+    padding: 2rem 2.25rem;
+  }
+}
+
+/* ── /projects page header (mirrors the /writing header) ── */
+
+.projects-page-hero {
+  position: relative;
+  overflow-x: clip;
+  padding: calc(var(--nav-height) + 3.5rem) 0 0.5rem;
+}
+
+.projects-page-intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.projects-page-kicker {
+  margin: 0;
+  transform: rotate(-4deg);
+}
+
+/* Sized so the 3D title stays inside a 320px screen. */
+.projects-page-title.sketch-title-hero {
+  margin-top: 1.1rem;
+  padding-bottom: 0.5rem;
+  font-size: clamp(2.4rem, 11vw, 8rem);
+}
+
+.projects-page-title .sketch-title-row {
+  white-space: nowrap;
+}
+
+.projects-page-lead {
+  max-width: 36rem;
+  margin: 1.1rem auto 0;
+  font-size: 1.1rem;
+}
+
+.projects-page-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects-page-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border: 3px solid #000;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  color: #000;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.projects-page-stat:nth-child(2) {
+  transform: rotate(2deg);
+}
+
+.projects-page-stat-value {
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0;
+}
+
+.projects-page-doodle,
+.projects-page-arrow {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .projects-page-doodle {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+  }
+
+  .projects-page-doodle--star {
+    top: calc(var(--nav-height) + 4rem);
+    left: max(2rem, calc(50% - 30rem));
+    width: 3.5rem;
+    color: var(--mint);
+    transform: rotate(-12deg);
+  }
+
+  .projects-page-doodle--smiley {
+    top: calc(var(--nav-height) + 9rem);
+    right: max(2rem, calc(50% - 30rem));
+    width: 3.25rem;
+    color: var(--sun);
+    transform: rotate(10deg);
+  }
+
+  .projects-page-arrow {
+    position: absolute;
+    bottom: -2.5rem;
+    left: calc(50% + 9rem);
+    display: block;
+    width: 3.5rem;
+    color: #000;
+    transform: rotate(20deg);
+  }
+}
+
+.projects-page-list {
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+}

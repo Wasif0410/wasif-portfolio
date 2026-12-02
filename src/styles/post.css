@@ -1,0 +1,542 @@
+/* A single post at /writing/<slug>: header, the paper the article sits on,
+   long-form typography, and the links/next-post footer. */
+
+.post-container {
+  max-width: 54rem;
+}
+
+/* ── Header ── */
+
+.post-hero {
+  padding: calc(var(--nav-height) + 2.5rem) 0 2.25rem;
+}
+
+.post-back {
+  min-height: 2.75rem;
+  padding-inline: 0.95rem;
+  font-size: 0.7rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.post-draft-note {
+  margin: 1.5rem 0 0;
+}
+
+.post-kicker {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2rem 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: rotate(-3deg);
+}
+
+.post-title {
+  margin: 1.1rem 0 0;
+  color: #000;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: clamp(2.2rem, 7.5vw, 4.6rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.post-dek {
+  max-width: 42rem;
+  margin: 1.25rem 0 0;
+  color: #111;
+  font-size: clamp(1.08rem, 2.2vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 1.4rem 0 0;
+  padding-top: 1rem;
+  border-top: 3px solid #000;
+  color: #222;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.post-meta > span + span::before {
+  content: "/";
+  margin-right: 1.25rem;
+  color: #000;
+}
+
+.post-tags {
+  margin-top: 1rem;
+}
+
+.post-links-top {
+  margin-top: 1.4rem;
+}
+
+/* ── Cover ── */
+
+.post-cover {
+  margin: 0 0 2rem;
+  overflow: hidden;
+  border: 3px solid #000;
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.post-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── The paper ── */
+
+.post-paper {
+  position: relative;
+  padding: 1.75rem 1.25rem 2rem;
+  border: 3px solid #000;
+  border-top-width: 10px;
+  border-top-color: var(--tone, var(--sun));
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 640px) {
+  .post-paper {
+    padding: 2.75rem 3rem 3rem;
+  }
+}
+
+/* ── Long-form typography ── */
+
+.post-prose {
+  max-width: 68ch;
+  margin-inline: auto;
+  color: #151515;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 768px) {
+  .post-prose {
+    font-size: 1.125rem;
+  }
+}
+
+.post-prose > :first-child {
+  margin-top: 0;
+}
+
+.post-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.post-prose p,
+.post-prose ul,
+.post-prose ol,
+.post-prose blockquote,
+.post-prose pre,
+.post-prose .post-table-wrap,
+.post-prose .post-note {
+  margin: 0 0 1.35em;
+}
+
+.post-prose h2,
+.post-prose h3,
+.post-prose h4 {
+  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
+  color: #000;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.post-prose h2 {
+  position: relative;
+  margin: 2.2em 0 0.75em;
+  padding-bottom: 0.35em;
+  font-size: 1.65em;
+}
+
+.post-prose h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 3.5rem;
+  height: 5px;
+  border: 2px solid #000;
+  border-radius: 999px;
+  background: var(--tone, var(--sun));
+}
+
+.post-prose h3 {
+  margin: 1.8em 0 0.6em;
+  font-size: 1.3em;
+}
+
+.post-prose h4 {
+  margin: 1.6em 0 0.5em;
+  font-size: 1.1em;
+}
+
+.post-prose strong {
+  color: #000;
+  font-weight: 800;
+}
+
+.post-prose a {
+  color: #000;
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-color: var(--tone, var(--sun));
+  text-decoration-thickness: 0.22em;
+  text-underline-offset: 0.12em;
+  text-decoration-skip-ink: none;
+  transition: background-color 140ms ease;
+}
+
+.post-prose a:hover {
+  background-color: color-mix(in srgb, var(--tone, var(--sun)) 45%, transparent);
+}
+
+.post-prose a:focus-visible {
+  border-radius: 0.2rem;
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+.post-prose ul,
+.post-prose ol {
+  padding-left: 1.4em;
+}
+
+.post-prose li {
+  margin: 0.35em 0;
+  padding-left: 0.25em;
+}
+
+.post-prose li > ul,
+.post-prose li > ol {
+  margin: 0.35em 0 0;
+}
+
+.post-prose ul > li::marker {
+  color: #000;
+  content: "■  ";
+  font-size: 0.7em;
+}
+
+.post-prose ol > li::marker {
+  color: #000;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85em;
+  font-weight: 800;
+}
+
+/* GFM task lists */
+.post-prose li:has(> input[type="checkbox"]) {
+  list-style: none;
+}
+
+.post-prose blockquote {
+  padding: 1rem 1.25rem;
+  border: 3px solid #000;
+  border-left-width: 10px;
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--tone, var(--sun)) 28%, #fff);
+  box-shadow: var(--shadow-sm);
+  color: #000;
+  font-size: 1.05em;
+  font-weight: 600;
+}
+
+.post-prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.post-prose code {
+  padding: 0.1em 0.35em;
+  border: 2px solid #000;
+  border-radius: 0.35rem;
+  background: #f4f1e6;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.84em;
+  overflow-wrap: anywhere;
+}
+
+.post-prose pre {
+  overflow-x: auto;
+  padding: 1.1rem 1.25rem;
+  border: 3px solid #000;
+  border-radius: 0.8rem;
+  background: #0d0d0d;
+  box-shadow: var(--shadow-md);
+  color: #fdfdf8;
+  font-size: 0.88em;
+  line-height: 1.6;
+}
+
+.post-prose pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+.post-prose pre:focus-visible,
+.post-table-wrap:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+.post-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.75em auto;
+  border: 3px solid #000;
+  border-radius: 0.8rem;
+  box-shadow: var(--shadow-md);
+}
+
+.post-prose hr {
+  height: 3px;
+  margin: 2.5em auto;
+  border: 0;
+  border-radius: 999px;
+  background: #000;
+  transform: rotate(-0.4deg);
+}
+
+.post-table-wrap {
+  overflow-x: auto;
+  border: 3px solid #000;
+  border-radius: 0.8rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.post-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+
+.post-prose th,
+.post-prose td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 2px solid #000;
+  text-align: left;
+  vertical-align: top;
+}
+
+.post-prose th + th,
+.post-prose td + td {
+  border-left: 2px solid #000;
+}
+
+.post-prose thead th {
+  background: var(--tone, var(--sun));
+  color: #000;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.post-prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.post-prose tbody tr:nth-child(even) td {
+  background: #faf8f0;
+}
+
+.post-prose td code {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+/* <Note> callout, available in .mdx posts. */
+.post-note {
+  padding: 1rem 1.25rem;
+  border: 3px solid #000;
+  border-radius: 0.8rem;
+  box-shadow: var(--shadow-md);
+  color: #000;
+}
+
+.post-note > :last-child {
+  margin-bottom: 0;
+}
+
+.post-note-title {
+  margin: 0 0 0.4rem !important;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78em;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── After the article ── */
+
+.post-elsewhere {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding: 1.5rem 1.4rem;
+  border: 3px solid #000;
+  border-radius: 1.1rem;
+  box-shadow: var(--shadow-md);
+}
+
+.post-elsewhere-title {
+  margin: 0;
+  color: #000;
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.post-elsewhere-copy {
+  margin: 0 0 0.25rem;
+  color: #000;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .post-elsewhere {
+    padding: 1.75rem 2rem;
+  }
+}
+
+.post-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  padding-bottom: clamp(4rem, 9vw, 6rem);
+}
+
+.post-nav {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.post-nav-card {
+  display: flex;
+  min-height: 2.75rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.1rem 1.25rem;
+  border: 3px solid #000;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-md);
+  color: #000;
+  text-decoration: none;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.post-nav-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000;
+}
+
+.post-nav-card:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 4px;
+}
+
+.post-nav-card--older {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.post-nav-dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.post-nav-title {
+  font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.post-nav-spacer {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .post-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .post-nav-spacer {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-nav-card:hover {
+    transform: none;
+  }
+}
+
+/* ── Phones: a wider reading column and tighter tables ── */
+@media (max-width: 639px) {
+  .post-paper {
+    padding: 1.4rem 1rem 1.6rem;
+    border-top-width: 8px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .post-prose {
+    line-height: 1.7;
+  }
+
+  .post-prose th,
+  .post-prose td {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .post-prose pre {
+    padding: 0.9rem 1rem;
+  }
+}
