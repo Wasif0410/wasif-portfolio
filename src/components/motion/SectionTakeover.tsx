@@ -50,8 +50,9 @@ const SFX_DELAY = 0.24;
 const REVEAL_MS = 260;
 // A section's takeover fires when its top crosses this line (fraction of the
 // viewport height from the top) and it is still there DWELL_MS later, which
-// skips sections that only flash past during a fling.
-const TRIGGER_LINE = 0.97;
+// skips sections that only flash past during a fling. Two thirds of the way up
+// the screen, so the end of the section above is fully seen before the effect.
+const TRIGGER_LINE = 0.66;
 const DWELL_MS = 70;
 // Safety net: a hidden section on screen this long with no takeover running
 // for it is revealed anyway.
@@ -131,6 +132,9 @@ export function SectionTakeover() {
     const fallbackTimers = new Map<string, number>();
     let activeId: string | null = null;
     let settleUntil = 0; // a beat after a takeover ends
+    // After a takeover the next one waits for the visitor to scroll again, so
+    // effects never chain into each other without the reader moving on.
+    let awaitingScroll = false;
     let revealTimer = 0;
     let key = 0;
 
@@ -255,6 +259,8 @@ export function SectionTakeover() {
         retryLater(id);
         return;
       }
+      // Just landed from another takeover: wait for the next scroll.
+      if (awaitingScroll && !arrivedByJump) return;
       // Its start is more than a screen above (a long fling, or it waited out
       // another takeover deep inside it): moving back there would be a big
       // jump, so just show it. Anything closer plays and lands on its start.
@@ -272,8 +278,20 @@ export function SectionTakeover() {
       unlockScroll();
       activeId = null;
       settleUntil = performance.now() + SETTLE_MS;
+      awaitingScroll = true;
       setTakeover(null);
     };
+
+    // The first scroll after a takeover frees the next one: anything already
+    // waiting on screen gets its turn.
+    const onUserScroll = () => {
+      if (!awaitingScroll || activeId || performance.now() < settleUntil) return;
+      awaitingScroll = false;
+      onScreen.forEach((id) => {
+        if (!played.has(id)) request(id);
+      });
+    };
+    window.addEventListener("scroll", onUserScroll, { passive: true });
 
     // Mark every section before switching the hiding CSS on. Anything already
     // on screen (or scrolled past) when the script runs stays visible; the
@@ -329,7 +347,7 @@ export function SectionTakeover() {
                     fallbackTimers.delete(id);
                     if (played.has(id) || !onScreen.has(id)) return;
                     // Another takeover still playing: give this one its turn.
-                    if (activeId || performance.now() < settleUntil) armFallback();
+                    if (activeId || awaitingScroll || performance.now() < settleUntil) armFallback();
                     else reveal(id);
                   }, FALLBACK_MS),
                 );
@@ -371,6 +389,7 @@ export function SectionTakeover() {
       observer.disconnect();
       document.removeEventListener("focusin", onFocusIn);
       window.removeEventListener(TAKEOVER_JUMP_EVENT, onJump);
+      window.removeEventListener("scroll", onUserScroll);
       unlockScroll();
       window.clearTimeout(revealTimer);
       dwellTimers.forEach((timer) => window.clearTimeout(timer));
