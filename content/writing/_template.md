@@ -52,6 +52,12 @@ tone: mint
 # cover: /writing/my-new-post-cover.png
 # coverAlt: "What the image shows, for screen readers"
 
+# OPTIONAL. A picture for this post's card on /writing only (shown on the
+# paper sheet instead of the reading time). Not used on the post page.
+# cardAlt is required whenever card is set.
+# card: /writing/my-new-post-card.png
+# cardAlt: "What the image shows, for screen readers"
+
 # OPTIONAL. Where else this piece lives. Each one becomes a button on the post.
 # medium: https://medium.com/@wasifsaeed0410/your-post
 # github: https://github.com/Wasif0410/your-repo

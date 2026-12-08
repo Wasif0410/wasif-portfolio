@@ -1,17 +1,26 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { SketchSquiggle, SketchStar } from "@/components/ui/Doodles";
-import { PostLinks } from "@/components/writing/WritingDecor";
 import { formatPostDate, formatReadingTime } from "@/lib/post-format";
 import type { PostMeta } from "@/lib/posts";
 
-// The big card at the top of /writing. Like the list cards, the title link is
-// stretched over the card; the external link buttons sit above that layer.
-export function FeaturedPost({ post }: { post: PostMeta }) {
+// The big card used for every post on /writing. Like the list cards, the title
+// link is stretched over the whole card, and "Read the post" is its only action:
+// a post's outside links (Medium, GitHub, papers) live on the post page itself.
+// `badge` overrides the corner sticker; pass null to leave it off.
+export function FeaturedPost({ post, badge }: { post: PostMeta; badge?: string | null }) {
+  const sticker = badge === undefined ? (post.featured ? "Featured" : "Latest post") : badge;
   return (
     <article className={`writing-feature writing-card--${post.tone}`}>
       <div className={`writing-feature-art tone-${post.tone}`}>
-        {post.cover ? (
+        {post.card ? (
+          // A card picture sits on the tilted paper sheet, in place of the reading time.
+          <div className="writing-feature-sheet writing-feature-sheet--image">
+            {/* Author-supplied image from /public, any size. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={post.card.src} alt={post.card.alt} className="writing-feature-sheet-image" />
+          </div>
+        ) : post.cover ? (
           // Author-supplied images from /public, any size.
           // eslint-disable-next-line @next/next/no-img-element
           <img src={post.cover.src} alt={post.cover.alt} className="writing-feature-cover" />
@@ -24,7 +33,7 @@ export function FeaturedPost({ post }: { post: PostMeta }) {
           </div>
         )}
         <SketchStar className="writing-feature-star" />
-        <span className="sticker writing-feature-badge">{post.featured ? "Featured" : "Latest post"}</span>
+        {sticker ? <span className="sticker writing-feature-badge">{sticker}</span> : null}
       </div>
 
       <div className="writing-feature-body">
@@ -58,7 +67,6 @@ export function FeaturedPost({ post }: { post: PostMeta }) {
             Read the post
             <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
           </span>
-          <PostLinks links={post.links} tone="paper" className="writing-feature-links" />
         </div>
       </div>
     </article>

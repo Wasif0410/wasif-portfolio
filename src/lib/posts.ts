@@ -38,6 +38,8 @@ export type PostMeta = {
   tone: PostTone;
   featured: boolean;
   cover?: PostCover;
+  /** Picture for the card on /writing only (not the post page or link previews). */
+  card?: PostCover;
   links: PostLink[];
   readingMinutes: number;
   /** True when the post has its own page at /writing/<slug>. */
@@ -162,6 +164,12 @@ function parsePost(file: string): Post {
     throw new PostError(file, '"coverAlt" is required when "cover" is set (describe the image for screen readers).');
   }
 
+  const cardSrc = asString(data.card);
+  const cardAlt = asString(data.cardAlt);
+  if (cardSrc && !cardAlt) {
+    throw new PostError(file, '"cardAlt" is required when "card" is set (describe the image for screen readers).');
+  }
+
   const isReadable = status === "published" || (status === "draft" && showDrafts);
 
   return {
@@ -175,6 +183,7 @@ function parsePost(file: string): Post {
     tone: (toneValue as PostTone | undefined) ?? toneFor(slug),
     featured: data.featured === true,
     cover: coverSrc && coverAlt ? { src: coverSrc, alt: coverAlt } : undefined,
+    card: cardSrc && cardAlt ? { src: cardSrc, alt: cardAlt } : undefined,
     links,
     readingMinutes: countReadingMinutes(content),
     hasPage: isReadable && content.trim().length > 0,
