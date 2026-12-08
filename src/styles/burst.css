@@ -5,7 +5,10 @@
 .takeover {
   /* Burst width: big on desktop, nearly full width on phones, capped by height
      so it still fits a short landscape phone. */
-  --tk-burst-w: min(82vw, 36rem, 110vh);
+  --tk-burst-base: min(82vw, 36rem, 110vh);
+  /* The star's actual width: the base size, grown by SectionTakeover (inline)
+     when a long section name needs more room. */
+  --tk-burst-w: var(--tk-burst-base);
   --tk-panel: var(--sun);
   --tk-burst: var(--tomato);
   --tk-ink: #000;
@@ -97,16 +100,18 @@
   fill: var(--tk-ink);
 }
 
-/* The starburst and its word, centred on screen. */
+/* The starburst and its word, centred on screen. --tk-cx / --tk-cy are the
+   shape's own centre (fractions of the box, set by SectionTakeover), so that
+   point, not the box's corner maths, lands on the middle of the screen. */
 .tk-burst {
   position: absolute;
   left: 50%;
   top: 50%;
   width: var(--tk-burst-w);
   height: calc(var(--tk-burst-w) * 2 / 3);
-  margin-left: calc(var(--tk-burst-w) / -2);
-  margin-top: calc(var(--tk-burst-w) / -3);
-  transform-origin: 54% 49%;
+  margin-left: calc(var(--tk-burst-w) * var(--tk-cx, 0.5) * -1);
+  margin-top: calc(var(--tk-burst-w) * 2 / 3 * var(--tk-cy, 0.5) * -1);
+  transform-origin: calc(var(--tk-cx, 0.5) * 100%) calc(var(--tk-cy, 0.5) * 100%);
 }
 
 .tk-burst-svg {
@@ -132,8 +137,8 @@
 
 .tk-word {
   position: absolute;
-  left: 54%;
-  top: 49%;
+  left: calc(var(--tk-cx, 0.5) * 100%);
+  top: calc(var(--tk-cy, 0.5) * 100%);
   display: flex;
   color: #fff;
   font-family: var(--font-display), Impact, "Arial Black", sans-serif;
@@ -144,12 +149,15 @@
   -webkit-text-stroke: 4px #000;
   paint-order: stroke fill;
   text-shadow: 6px 6px 0 #000;
-  transform: translate(-50%, -50%) rotate(-6deg);
+  /* Undo the burst's own tilt, so every word sits at the same -6deg angle
+     whichever way its star is turned. */
+  transform: translate(-50%, -50%) rotate(calc(-6deg - var(--tk-tilt, -6deg)));
 }
 
-.tk-word--short { font-size: calc(var(--tk-burst-w) * 0.24); }
-.tk-word--mid { font-size: calc(var(--tk-burst-w) * 0.205); }
-.tk-word--long { font-size: calc(var(--tk-burst-w) * 0.18); }
+/* The same size for every section's word, tied to the base star size (not the
+   grown one). SectionTakeover lowers --tk-word-scale only when a long name
+   can't fit even the biggest star the screen allows. */
+.tk-word { font-size: calc(var(--tk-burst-base) * var(--tk-word-scale, 0.13)); }
 
 .tk-letter {
   display: inline-block;
@@ -159,7 +167,7 @@
   /* Phones are tall and narrow: let the burst use nearly the full width
      (still capped by height for landscape). */
   .takeover {
-    --tk-burst-w: min(92vw, 110vh);
+    --tk-burst-base: min(92vw, 110vh);
     --tk-stroke: 2.5px;
   }
 
