@@ -2,7 +2,7 @@
    long-form typography, and the links/next-post footer. */
 
 .post-container {
-  max-width: 54rem;
+  max-width: 65.375rem;
 }
 
 /* ── Header ── */
@@ -121,7 +121,7 @@
 /* ── Long-form typography ── */
 
 .post-prose {
-  max-width: 68ch;
+  max-width: none;
   margin-inline: auto;
   color: #151515;
   font-size: 1.0625rem;
@@ -145,12 +145,15 @@
 
 .post-prose p,
 .post-prose ul,
-.post-prose ol,
+.post-prose ol {
+  margin: 0 0 1.1em;
+}
+
 .post-prose blockquote,
 .post-prose pre,
 .post-prose .post-table-wrap,
 .post-prose .post-note {
-  margin: 0 0 1.35em;
+  margin: 1.6em 0;
 }
 
 .post-prose h2,
@@ -167,8 +170,8 @@
 
 .post-prose h2 {
   position: relative;
-  margin: 2.2em 0 0.75em;
-  padding-bottom: 0.35em;
+  margin: 3.2em 0 0.9em;
+  padding-bottom: 0.4em;
   font-size: 1.65em;
 }
 
@@ -185,7 +188,7 @@
 }
 
 .post-prose h3 {
-  margin: 1.8em 0 0.6em;
+  margin: 2em 0 0.7em;
   font-size: 1.3em;
 }
 
@@ -348,6 +351,7 @@
 }
 
 .post-prose th + th,
+.post-prose th + td,
 .post-prose td + td {
   border-left: 2px solid #000;
 }
@@ -363,11 +367,13 @@
   white-space: nowrap;
 }
 
-.post-prose tbody tr:last-child td {
+.post-prose tbody tr:last-child td,
+.post-prose tbody tr:last-child th {
   border-bottom: 0;
 }
 
-.post-prose tbody tr:nth-child(even) td {
+.post-prose tbody tr:nth-child(even) td,
+.post-prose tbody tr:nth-child(even) th {
   background: #faf8f0;
 }
 
@@ -539,4 +545,350 @@
   .post-prose pre {
     padding: 0.9rem 1rem;
   }
+}
+
+/* ── Comparison pieces (Clips, Numbers, Verdict, Prompt in PostBody) ── */
+
+.post-prose .post-clips,
+.post-prose .post-verdict,
+.post-prose .post-prompt {
+  margin: 1.6em 0;
+}
+
+/* A heading already supplies the space above whatever follows it. */
+.post-prose :is(h2, h3) + * {
+  margin-top: 0;
+}
+
+.post-clips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.post-clip {
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid #000;
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.post-clip video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  object-fit: contain;
+}
+
+.post-clip figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  padding: 0.65rem 0.8rem;
+  border-top: 3px solid #000;
+  font-size: 0.82em;
+  line-height: 1.35;
+}
+
+.post-clip-title {
+  font-weight: 700;
+}
+
+.post-clip-detail {
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9em;
+}
+
+.post-pill {
+  display: inline-block;
+  padding: 0.2em 0.6em;
+  border: 2px solid #000;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  color: #000;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78em;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.post-numbers thead th {
+  white-space: nowrap;
+}
+
+.post-numbers-dot {
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  margin-right: 0.45em;
+  border: 2px solid #000;
+  border-radius: 50%;
+  vertical-align: -0.05em;
+}
+
+.post-prose .post-numbers th[scope="row"] {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.post-prose .post-numbers td,
+.post-prose .post-numbers th[scope="row"] {
+  vertical-align: middle;
+}
+
+.post-numbers-cell {
+  min-width: 6.5rem;
+}
+
+.post-numbers-value {
+  display: inline-block;
+  padding: 0 0.25em;
+  border-radius: 0.3rem;
+  font-size: 1.2em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.post-numbers-value:not(.is-best) {
+  background: transparent;
+}
+
+.post-numbers-value.is-best::after {
+  content: " ✓";
+  font-size: 0.75em;
+}
+
+.post-numbers-bar {
+  display: block;
+  height: 0.5rem;
+  margin-top: 0.45rem;
+  border: 2px solid #000;
+  border-radius: 999px;
+}
+
+.post-numbers-edge {
+  min-width: 11rem;
+}
+
+.post-numbers-edge .post-pill {
+  margin-right: 0.5em;
+}
+
+.post-verdict {
+  padding: 1rem 1.25rem;
+  border: 3px solid #000;
+  border-left-width: 10px;
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+  color: #000;
+}
+
+.post-verdict--tomato { border-left-color: var(--tomato); }
+.post-verdict--sky { border-left-color: var(--sky); }
+.post-verdict--paper { border-left-color: #000; }
+
+.post-verdict > :last-child {
+  margin-bottom: 0;
+}
+
+.post-prose .post-verdict-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78em;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.post-verdict-head .post-pill {
+  font-size: 1em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.post-prompt {
+  border: 3px solid #000;
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.post-prompt summary {
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.post-prompt[open] summary {
+  border-bottom: 3px solid #000;
+}
+
+.post-prompt > :not(summary) {
+  margin: 1rem;
+}
+
+.post-prompt pre {
+  white-space: pre-wrap;
+}
+
+/* Very wide tables (8+ columns) get tighter cells so they fit the column. */
+.post-prose table:has(th:nth-child(8)) th,
+.post-prose table:has(th:nth-child(8)) td {
+  padding-inline: 0.55rem;
+}
+
+.post-prose table:has(th:nth-child(8)) td:not(:nth-child(6)) {
+  white-space: nowrap;
+}
+
+/* The "Full prompt" box belongs to the quote above it, so it sits closer. */
+.post-prose blockquote + .post-prompt {
+  margin-top: -0.6em;
+}
+
+/* Keep the paper's own padding as the only space at its top and bottom
+   (the block margins above would otherwise win on specificity order). */
+.post-prose > :first-child {
+  margin-top: 0;
+}
+
+.post-prose > :last-child {
+  margin-bottom: 0;
+}
+
+/* <Best> inside ordinary tables: the winning value, highlighted like in <Numbers>. */
+.post-best {
+  display: inline-block;
+  padding: 0 0.3em;
+  border-radius: 0.3rem;
+  color: #000;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.post-best::after {
+  content: " ✓";
+  font-size: 0.8em;
+}
+
+.post-prose td .post-pill {
+  margin-right: 0.4em;
+}
+
+/* Numbered lists: the base reset hides list markers, so bring the numbers back
+   and give each point a little room. */
+.post-prose ol {
+  list-style: decimal;
+}
+
+.post-prose ol > li {
+  margin: 0.6em 0;
+  padding-left: 0.4em;
+}
+
+/* <Repos> / <Repo>: GitHub repo cards. */
+.post-prose .post-repos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  margin: 1.6em 0;
+}
+
+.post-prose a.post-repo {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border: 3px solid #000;
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+  color: #000;
+  font-weight: 400;
+  text-decoration: none;
+  transition: transform 140ms var(--ease-pop), box-shadow 140ms ease;
+}
+
+.post-prose a.post-repo:hover {
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+  transform: translate(-2px, -2px);
+}
+
+.post-repo-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 2px solid #000;
+  border-radius: 0.6rem;
+  background: var(--tone, var(--sun));
+}
+
+.post-repo-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.post-repo-name {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9em;
+}
+
+.post-repo-desc {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.82em;
+}
+
+.post-repo-arrow {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-prose a.post-repo:hover {
+    transform: none;
+  }
+}
+
+/* A table inside a collapsible box fills it edge to edge: the box is its frame. */
+.post-prose .post-prompt > .post-table-wrap {
+  margin: 0;
+  border: 0;
+  border-radius: 0 0 0.6rem 0.6rem;
+  box-shadow: none;
+}
+
+/* Posts read best a touch smaller on desktop, the way the page looks at 90%
+   browser zoom: text, tables, clips and the column all scale together.
+   Phones keep full size so the text never gets too small. */
+@media (min-width: 768px) {
+  .post {
+    zoom: 0.9;
+  }
+}
+
+/* In the widest tables a highlighted phrase may wrap like the text around it. */
+.post-prose table:has(th:nth-child(8)) .post-best {
+  white-space: normal;
 }
