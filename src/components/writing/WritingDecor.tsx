@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import { GitHubIcon, MediumIcon } from "@/components/ui/BrandIcons";
 import { SketchSparkle } from "@/components/ui/Doodles";
 import type { PostLink } from "@/lib/posts";
@@ -9,9 +9,18 @@ const linkLabels: Record<PostLink["kind"], (link: PostLink) => string> = {
   other: (link) => link.label,
 };
 
-function LinkIcon({ kind }: { kind: PostLink["kind"] }) {
-  if (kind === "medium") return <MediumIcon className="h-4 w-4" />;
-  if (kind === "github") return <GitHubIcon className="h-4 w-4" />;
+// The icon follows the destination, so custom links (frontmatter `links:`) that
+// point at GitHub or a paper still get a recognisable mark.
+function LinkIcon({ link }: { link: PostLink }) {
+  let host = "";
+  try {
+    host = new URL(link.href).hostname.replace(/^www\./, "");
+  } catch {
+    // Not a full URL: fall through to the plain arrow.
+  }
+  if (link.kind === "medium" || host.endsWith("medium.com")) return <MediumIcon className="h-4 w-4" />;
+  if (link.kind === "github" || host === "github.com") return <GitHubIcon className="h-4 w-4" />;
+  if (host === "arxiv.org") return <FileText aria-hidden="true" className="h-4 w-4" strokeWidth={2.4} />;
   return <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={2.6} />;
 }
 
@@ -37,7 +46,7 @@ export function PostLinks({
           rel="noreferrer"
           className={`toon-btn writing-link${tone === "ink" ? " toon-btn--ink" : ""}`}
         >
-          <LinkIcon kind={link.kind} />
+          <LinkIcon link={link} />
           {linkLabels[link.kind](link)}
           <span className="sr-only"> (opens in a new tab)</span>
         </a>

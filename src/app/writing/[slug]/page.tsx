@@ -18,7 +18,7 @@ function elsewhereCopy(links: PostLink[]) {
   if (hasMedium && hasGitHub) return "The full write-up is on Medium, and the code is on GitHub.";
   if (hasMedium) return "The full write-up is on Medium.";
   if (hasGitHub) return "The code behind this post is on GitHub.";
-  return "More on this elsewhere.";
+  return "Go straight to the source.";
 }
 
 // Only the posts that exist at build time get a page; anything else is a 404.
