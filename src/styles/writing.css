@@ -790,3 +790,20 @@
     margin-top: 1.15rem;
   }
 }
+
+/* A card picture (frontmatter `card`) on the paper sheet, in place of the reading time. */
+.writing-feature-sheet--image {
+  width: min(22rem, 88%);
+  padding: 0.75rem;
+}
+
+/* Each picture keeps its own shape (a wide banner or a squarer image). */
+.writing-feature-sheet-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 15rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  object-fit: contain;
+}
