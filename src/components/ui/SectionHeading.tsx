@@ -27,21 +27,26 @@ const ruleVariants: Variants = {
   shown: { scaleX: 1 },
 };
 
-type BurstConfig = { word: string; tone: Tone; shape: number; tilt: number };
+// `sound` picks the comic sound effect (see playComicSfx in lib/comic-sfx);
+// the burst itself shows the section's name, e.g. "ABOUT!".
+type BurstConfig = { sound: string; tone: Tone; shape: number; tilt: number };
 
 // One comic sound effect per home-page section, keyed by section number. The
 // burst colour is picked to contrast with that section's own tone, which
 // floods the panel behind it.
 const sectionBursts: Record<string, BurstConfig> = {
-  "01": { word: "POW!", tone: "bubble", shape: 0, tilt: -7 }, // About: a friendly hello
-  "02": { word: "WHAM!", tone: "sun", shape: 1, tilt: 6 }, // Experience: hard work landing
-  "03": { word: "BOOM!", tone: "tomato", shape: 2, tilt: -5 }, // Projects: things shipped
-  "04": { word: "ZAP!", tone: "sky", shape: 3, tilt: 7 }, // Writing: ideas sparking
-  "05": { word: "KAPOW!", tone: "tomato", shape: 4, tilt: -6 }, // Skills: the power-ups
-  "06": { word: "DING!", tone: "mint", shape: 5, tilt: 5 }, // Education: the school bell
+  "01": { sound: "POW!", tone: "bubble", shape: 0, tilt: -7 }, // About: a friendly hello
+  "02": { sound: "WHAM!", tone: "sun", shape: 1, tilt: 6 }, // Experience: hard work landing
+  "03": { sound: "BOOM!", tone: "tomato", shape: 2, tilt: -5 }, // Projects: things shipped
+  "04": { sound: "ZAP!", tone: "sky", shape: 3, tilt: 7 }, // Writing: ideas sparking
+  "05": { sound: "KAPOW!", tone: "tomato", shape: 4, tilt: -6 }, // Skills: the power-ups
+  "06": { sound: "DING!", tone: "mint", shape: 5, tilt: 5 }, // Education: the school bell
 };
 
-const fallbackWords = ["BAM!", "POW!", "ZAP!", "WHAM!", "BOOM!"] as const;
+const fallbackSounds = ["BAM!", "POW!", "ZAP!", "WHAM!", "BOOM!"] as const;
+
+// The word in the burst: the section's own title, shouted comic-style.
+const burstWord = (title: string) => `${title.trim().toUpperCase()}!`;
 const contrastTone: Record<Tone, Tone> = {
   sun: "tomato",
   tomato: "sun",
@@ -50,13 +55,13 @@ const contrastTone: Record<Tone, Tone> = {
   bubble: "sky",
 };
 
-// Any other heading still gets a stable word, derived from its title.
+// Any other heading still gets a stable sound and look, derived from its title.
 function burstFor(number: string, title: string, tone: Tone): BurstConfig {
   const known = sectionBursts[number];
   if (known) return known;
   const hash = [...title].reduce((sum, char) => sum + char.charCodeAt(0), 0);
   return {
-    word: fallbackWords[hash % fallbackWords.length],
+    sound: fallbackSounds[hash % fallbackSounds.length],
     tone: contrastTone[tone],
     shape: hash,
     tilt: hash % 2 === 0 ? -6 : 6,
@@ -77,7 +82,8 @@ export function SectionHeading({ number, title, tone = "sun", inverted = false }
       ref={ref}
       className={`section-heading${inverted ? " section-heading--inverted" : ""}`}
       // Read by SectionTakeover, which plays this section's comic transition.
-      data-takeover-word={burst.word}
+      data-takeover-word={burstWord(title)}
+      data-takeover-sfx={burst.sound}
       data-takeover-burst={burst.tone}
       data-takeover-panel={tone}
       data-takeover-shape={burst.shape}

@@ -1,7 +1,7 @@
 "use client";
 
 import { m, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import type { Tone } from "@/data/portfolio";
 import { playComicSfx } from "@/lib/comic-sfx";
 import {
@@ -24,6 +24,19 @@ const BURST_SHAPES = [
   "M213.5 102.8L188.9 105.7L185.0 125.1L162.9 121.6L155.6 135.2L137.0 126.7L113.3 134.1L102.1 123.0L79.1 125.4L76.0 111.1L52.3 103.7L59.4 90.5L35.6 81.9L55.4 69.7L47.1 57.0L66.8 51.3L77.3 32.2L97.5 35.7L113.0 17.0L134.0 29.1L144.9 16.9L158.5 33.2L187.5 35.5L185.6 48.3L211.9 51.8L203.5 66.6L222.7 74.9L203.6 87.3Z",
 ] as const;
 
+// Each shape's true centre (middle of its bounding box), as fractions of the
+// 240 x 160 box. The shapes are irregular, so a shared centre left some of them
+// visibly off-centre; the burst, its spin point and the word all use this.
+const SHAPE_CENTERS = BURST_SHAPES.map((d) => {
+  const numbers = (d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+  const xs = numbers.filter((_, index) => index % 2 === 0);
+  const ys = numbers.filter((_, index) => index % 2 === 1);
+  return {
+    x: (Math.min(...xs) + Math.max(...xs)) / 2 / 240,
+    y: (Math.min(...ys) + Math.max(...ys)) / 2 / 160,
+  };
+});
+
 // Manga "focus lines": thin wedges aimed at the burst, in a 1600 x 800 box
 // centred on it. The screen crops whatever falls outside.
 const SPEED_LINES =
@@ -35,7 +48,8 @@ const SPEED_LINES =
                its zig-zag edge leading; focus lines start converging at 120ms
     220-420ms  the burst slams in (0.2x -> 1.18x -> 1x with a rotation snap);
                sound hits at 240ms; the hidden section is revealed at 260ms
-    260-610ms  the word's letters punch in one by one, 40ms apart
+    260-610ms  the word's letters punch in one by one, up to 40ms apart
+               (longer section names go faster, so all finish by 610ms)
     610-700ms  hold on the finished panel
     700-900ms  burst and lines blast outward and fade
     720-1000ms the panel keeps wiping off to the right, revealing the section
@@ -44,6 +58,18 @@ const DURATION = 1;
 const LETTER_START = 0.26;
 const LETTER_STAGGER = 0.04;
 const LETTER_LENGTH = 0.15;
+// Long words squeeze their stagger so every word finishes punching in within
+// the same window a 6-letter word takes (0.26 -> 0.46 for the last letter).
+const LETTER_WINDOW = 0.2;
+// Every section's word is the same size (WORD_SCALE x the base burst width, see
+// --tk-word-scale in burst.css). A word may fill at most WORD_MAX_WIDTH of its
+// star, so longer names get a bigger star instead of smaller letters. Only when
+// that star would not fit the screen (STAR_MAX_VW / STAR_MAX_VH) does the word
+// shrink, e.g. "EXPERIENCE!" on a phone.
+const WORD_SCALE = 0.13;
+const WORD_MAX_WIDTH = 0.66;
+const STAR_MAX_VW = 0.94;
+const STAR_MAX_VH = 0.74;
 const SFX_DELAY = 0.24;
 // The panel fully covers the screen at 220ms; the section is unhidden just
 // after, so the wipe-out uncovers fresh content.
@@ -67,7 +93,10 @@ const asTone = (value: string | undefined, fallback: Tone): Tone =>
 
 type Takeover = {
   key: number;
+  /** Shown in the burst: the section's name, e.g. "ABOUT!". */
   word: string;
+  /** Picks the sound effect, e.g. "POW!" (kept separate so names don't change the sound). */
+  sfx: string;
   burstTone: Tone;
   panelTone: Tone;
   shape: number;
@@ -96,6 +125,7 @@ function readTakeover(section: HTMLElement, key: number): Takeover | null {
   return {
     key,
     word: data.takeoverWord,
+    sfx: data.takeoverSfx || data.takeoverWord,
     burstTone: asTone(data.takeoverBurst, "tomato"),
     panelTone: asTone(data.takeoverPanel, "sun"),
     shape: Number(data.takeoverShape) || 0,
@@ -217,7 +247,7 @@ export function SectionTakeover() {
       activeId = id;
       if (lock) lockScroll();
       setTakeover(next);
-      playComicSfx(next.word, SFX_DELAY);
+      playComicSfx(next.sfx, SFX_DELAY);
       // The panel fully covers the screen here, so the wipe-out uncovers
       // fresh content. Arrivals by scrolling are moved to the section's start;
       // link jumps and page loads already land where they should.
@@ -423,13 +453,47 @@ function TakeoverPanel({ takeover, onDone }: { takeover: Takeover; onDone: () =>
     return () => window.clearTimeout(timer);
   }, []);
 
-  const path = BURST_SHAPES[((shape % BURST_SHAPES.length) + BURST_SHAPES.length) % BURST_SHAPES.length];
+  const shapeIndex = ((shape % BURST_SHAPES.length) + BURST_SHAPES.length) % BURST_SHAPES.length;
+  const path = BURST_SHAPES[shapeIndex];
+  const center = SHAPE_CENTERS[shapeIndex];
   const letters = [...word];
-  const sizeClass = letters.length <= 4 ? "tk-word--short" : letters.length === 5 ? "tk-word--mid" : "tk-word--long";
-  const style = { "--tk-tilt": `${tilt}deg` } as CSSProperties;
+  // Long words punch in faster, so the last letter always lands by the same
+  // moment (LETTER_START + LETTER_WINDOW), before the hold and the blast-out.
+  const stagger = letters.length > 1 ? Math.min(LETTER_STAGGER, LETTER_WINDOW / (letters.length - 1)) : 0;
+  const style = {
+    "--tk-tilt": `${tilt}deg`,
+    "--tk-cx": center.x,
+    "--tk-cy": center.y,
+  } as CSSProperties;
+
+  // Measure the word before the first paint and grow the star to fit it (or,
+  // past the screen's limit, shrink the word). offsetWidth ignores the letters'
+  // punch-in transforms, so this is the word's settled size.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const burstRef = useRef<HTMLDivElement>(null);
+  const wordRef = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const burst = burstRef.current;
+    const wordEl = wordRef.current;
+    if (!root || !burst || !wordEl) return;
+    // Start from the defaults each time, so running twice (React dev mode)
+    // measures the same thing and lands on the same result.
+    root.style.removeProperty("--tk-burst-w");
+    wordEl.style.removeProperty("--tk-word-scale");
+    const base = burst.offsetWidth;
+    const needed = wordEl.offsetWidth / WORD_MAX_WIDTH;
+    if (needed <= base) return;
+    // The star is 3:2, so its height limit becomes a width limit of 1.5x.
+    const maxWidth = Math.max(base, Math.min(window.innerWidth * STAR_MAX_VW, window.innerHeight * STAR_MAX_VH * 1.5));
+    const width = Math.min(needed, maxWidth);
+    root.style.setProperty("--tk-burst-w", `${width}px`);
+    if (needed > width) wordEl.style.setProperty("--tk-word-scale", String(WORD_SCALE * (width / needed)));
+  }, []);
 
   return (
     <div
+      ref={rootRef}
       className={`takeover tk-panel-tone-${panelTone} tk-burst-tone-${burstTone}${inverted ? " takeover--inverted" : ""}`}
       style={style}
       aria-hidden="true"
@@ -456,6 +520,7 @@ function TakeoverPanel({ takeover, onDone }: { takeover: Takeover; onDone: () =>
       </m.div>
 
       <m.div
+        ref={burstRef}
         className="tk-burst"
         initial={{ scale: 0.2, rotate: -28, opacity: 0, y: "0%" }}
         animate={{
@@ -475,7 +540,7 @@ function TakeoverPanel({ takeover, onDone }: { takeover: Takeover; onDone: () =>
           <path className="tk-burst-shape" d={path} />
         </svg>
 
-        <span className={`tk-word ${sizeClass}`}>
+        <span ref={wordRef} className="tk-word">
           {letters.map((letter, index) => (
             <m.span
               key={`${letter}-${index}`}
@@ -483,11 +548,11 @@ function TakeoverPanel({ takeover, onDone }: { takeover: Takeover; onDone: () =>
               initial={{ scale: 2.6, y: "-35%", opacity: 0 }}
               animate={{ scale: 1, y: "0%", opacity: 1 }}
               transition={{
-                delay: (LETTER_START + index * LETTER_STAGGER) * DURATION,
+                delay: (LETTER_START + index * stagger) * DURATION,
                 duration: LETTER_LENGTH * DURATION,
                 ease: "easeOut",
                 opacity: {
-                  delay: (LETTER_START + index * LETTER_STAGGER) * DURATION,
+                  delay: (LETTER_START + index * stagger) * DURATION,
                   duration: LETTER_LENGTH * DURATION * 0.45,
                 },
               }}
