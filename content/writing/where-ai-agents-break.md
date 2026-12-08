@@ -8,6 +8,8 @@ tags:
   - RevOps
 status: published
 tone: sun
+card: /writing/cards/where-ai-agents-break.jpg
+cardAlt: "A confused emoji tapping the side of its head"
 featured: true
 medium: https://medium.com/@wasifsaeed0410/where-ai-agents-break-0337a7507a7e
 github: https://github.com/Wasif0410/Where-AI-Agents-Break

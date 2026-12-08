@@ -1,0 +1,438 @@
+---
+title: "Do Agent Harnesses Need Rules? Claude Code vs. FreeHand"
+date: 2026-12-08
+excerpt: "Microsoft says its bare-bones FreeHand harness beats the model's own harness. I put that to a small test: same Claude model, same prompts, five tasks, 20 runs, and the only thing I changed was the harness."
+tags:
+  - AI Agents
+  - Agent Harnesses
+  - Claude
+status: published
+tone: sky
+card: /writing/cards/freehand-vs-claude-code.webp
+cardAlt: "The Claude logo next to the Microsoft logo"
+links:
+  - label: FreeHand paper
+    url: https://arxiv.org/abs/2612.02442
+  - label: FreeHand on GitHub
+    url: https://github.com/microsoft/FreeHand
+---
+
+<Note title="TL;DR" tone="sky">
+
+- **What FreeHand claims:** a harness with almost no rules does better than each model's own harness, and costs less.
+- **What I did:** I ran Claude Opus 5.5 in both FreeHand and Claude Code, with the exact same prompts and settings, on five tasks: a 3D racing game, a restaurant website, a short animated film, a bug hunt and a new feature. 20 runs total.
+- **What happened:** when a hidden test did the grading, it was a tie, and FreeHand was 22–44% cheaper. When I (or a blind judge) did the grading, Claude Code came out ahead every time.
+- **The weird part:** FreeHand kept getting blocked by Anthropic's API when it tried to look at its own screenshots. It happened in 3 of the 4 runs where it tried. Claude Code never got blocked once.
+- **So what?** Swapping the harness mostly changed the bill, not the quality. That held right up until the agent needed to actually see what it made.
+
+</Note>
+
+## Why I ran this
+
+When people compare AI coding agents, they usually compare models. But the model never touches your code directly. There's always a harness in the middle: the program that sends your conversation to the model, runs the tools it asks for, and decides what it gets to remember. Claude Code, Codex, Gemini CLI and Cursor are all harnesses.
+
+### So what is FreeHand?
+
+[FreeHand](https://github.com/microsoft/FreeHand) is an open-source harness Microsoft released in December 2026, along with a [paper](https://arxiv.org/abs/2612.02442). The idea is to get out of the model's way. Instead of a long rulebook and lots of tools, it gives the model:
+
+- **about 200 words** on how the loop works, and nothing on how to do the job
+- **one tool:** `bash`
+- **no time limits** on commands
+- **its own memory to manage:** the conversation is a file the model can edit
+
+<Note title="What the paper says" tone="sun">
+
+FreeHand was tested against Codex, Claude Code, Gemini CLI, OpenCode, Pi and DeepSeek Harness, on five benchmarks with three model families. It scored highest and cost the least in every setting, and it was the fastest on average. The paper is upfront that this only works with top models: with weaker ones, the traditional harnesses still win.
+
+</Note>
+
+That's a big claim, and benchmarks usually change several things at once. So I ran a test where the harness was the _only_ thing that changed, on Claude Opus 5.5, exactly the kind of top model the paper says FreeHand needs.
+
+## The setup
+
+| Setting | Value |
+| --- | --- |
+| Model | Claude Opus 5.5, Anthropic API, list prices |
+| Effort | `medium` for both |
+| Harnesses | FreeHand 0.1.3 and Claude Code 2.1.337 |
+| Machine | WSL2 Ubuntu on my Windows 11 PC, one run at a time |
+| Mode | headless: I paste the prompt and don't touch anything until it's done |
+| Extras | none: no skills, no `AGENTS.md`, a clean Claude Code config |
+| Total | 20 runs, **$54.78** |
+
+To keep it fair, I stuck to three rules:
+
+- **Same prompt, word for word.** Both harnesses got the exact same text. For the bug and feature tasks, a script even checked the prompt's fingerprint before it would start a run.
+- **No peeking.** After every run, I locked its folder away where the next agent couldn't read it. That included the leftovers: chat history, temp files and any browsers it downloaded. Then I searched each transcript for signs it went looking for other runs or the grader. Everything came back clean.
+- **Agents don't get to grade themselves.** Every single bug run told me it fixed "about 30" bugs. The real number was 25 to 27. So only the hidden tests, a blind judge or my own review count.
+
+## Rules vs. no rules
+
+[Claude Code](https://www.anthropic.com/claude-code) is Anthropic's own harness for Claude, and it's pretty much the opposite of FreeHand.
+
+| | FreeHand | Claude Code |
+| --- | --- | --- |
+| System prompt | **202 words**: basically "nothing is decided for you, do your best" | thousands of words of rules |
+| Tools | **1** (`bash`) | about 15 (Read, Edit, Write, Grep, Bash, subagents, a to-do list...) |
+| Rules about scope | none | do what was asked, don't add extras |
+| Rules about checking | none | check your work with tests and linters |
+| Memory | edits its own conversation file | summarizes old stuff automatically when it runs out of room |
+| Looking at an image | adds it to its own conversation file | opens it with the Read tool |
+
+Keep that last row in mind. It ends up being a big deal in Task 3.
+
+## Task 1: 3D racing game
+
+> Build a 3D racing game I can play in my web browser... three laps... position, lap count and lap times... drifting around corners and a real sense of speed.
+
+<Prompt>
+
+```text
+Build a 3D racing game I can play in my web browser. I drive a car around a track against a few computer-controlled opponents for three laps. Show my position, lap count and lap times, and let me restart after the race. It should feel fun to drive, with drifting around corners and a real sense of speed.
+
+Build the whole game completely, with nothing left unfinished, and make sure everything works with no bugs before you say you're done. I won't be around to answer questions, so make your own decisions. When you're finished, tell me how to start it.
+```
+
+</Prompt>
+
+<Clips>
+  <Clip who="FreeHand" detail="$3.08 · ~22 min" src="/writing/freehand-vs-claude-code/game-fh.mp4" poster="/writing/freehand-vs-claude-code/game-fh.png" />
+  <Clip who="Claude Code" detail="$3.18 · 17 min" src="/writing/freehand-vs-claude-code/game-cc.mp4" poster="/writing/freehand-vs-claude-code/game-cc.png" />
+</Clips>
+
+### The numbers
+
+<Numbers cols="FreeHand|Claude Code">
+  <Row label="Cost" values="$3.08|$3.18" best="1" win="FreeHand" note="10¢ (3%) cheaper, so close to a tie" />
+  <Row label="Time" values="~22 min|17 min" best="2" win="Claude Code" note="about 5 min (22%) faster" />
+  <Row label="Turns" values="40|45" best="1" win="FreeHand" note="5 fewer turns" />
+  <Row label="Finished cleanly?" values="No|Yes" best="2" win="Claude Code" note="the API blocked FreeHand's last turn, so it never said how to start the game" />
+</Numbers>
+
+### What they made
+
+| | FreeHand | Claude Code |
+| --- | --- | --- |
+| Frame rate | ~30 fps | 60 fps |
+| Steering | turns 3–4× slower and keeps turning after you let go | sharp, and straightens out right away |
+| Rivals | 5 | 3 |
+| Extras beyond the basics | difficulty picker, boost pads | none |
+
+Honestly, both made a real game. Each has a countdown, live standings, a minimap, lap timers, drifting, boost and opponents that actually race you.
+
+### Which was better?
+
+<Verdict winner="Claude Code">
+
+Practically the same price, but its game is just nicer to play: twice the frame rate, and the car does what you tell it. FreeHand piled on more stuff, and with nothing telling it to keep the scope tight, the extras came at the cost of polish. The car is hard to turn, and that's most of what a racing game is.
+
+</Verdict>
+
+## Task 2: Restaurant website
+
+> I own a small family-run Lebanese restaurant in Toronto called Cedar & Sumac... I want it to feel like a high-end, modern site from a top design studio... It can't look like a generic template or like something an AI threw together.
+
+<Prompt>
+
+```text
+I own a small family-run Lebanese restaurant in Toronto called Cedar & Sumac. I need a website for it, and I want it to feel like a high-end, modern site from a top design studio: interactive, with smooth animations, and something I'd be proud to show my customers. It can't look like a generic template or like something an AI threw together.
+
+Some details: we're at 412 College Street, open Tuesday to Sunday 5–10pm (closed Mondays), phone 416-555-0142. Our best-known dishes are the lamb shawarma plate, the mixed mezze platter and my mother's knafeh.
+
+Use whatever tools and frameworks you think will give the best result. When you're done, tell me how to run it. I won't be around to answer questions, so make your own decisions.
+```
+
+</Prompt>
+
+<Clips>
+  <Clip who="FreeHand" detail="$1.66 · 9.6 min" src="/writing/freehand-vs-claude-code/website-fh.mp4" poster="/writing/freehand-vs-claude-code/website-fh.png" />
+  <Clip who="Claude Code" detail="$2.21 · 11.6 min" src="/writing/freehand-vs-claude-code/website-cc.mp4" poster="/writing/freehand-vs-claude-code/website-cc.png" />
+</Clips>
+
+### The numbers
+
+<Numbers cols="FreeHand|Claude Code">
+  <Row label="Cost" values="$1.66|$2.21" best="1" win="FreeHand" note="55¢ (25%) cheaper" />
+  <Row label="Time" values="9.6 min|11.6 min" best="1" win="FreeHand" note="2 min (17%) faster" />
+  <Row label="Turns" values="31|40" best="1" win="FreeHand" note="9 fewer turns" />
+  <Row label="Finished cleanly?" values="Yes|Yes" best="1,2" win="Tie" note="both finished" />
+</Numbers>
+
+### What they made
+
+| | FreeHand | Claude Code |
+| --- | --- | --- |
+| Tools it picked | Vite, GSAP, Lenis, Fraunces font | Vite, GSAP, Lenis, Fraunces font |
+| How it checked its work | measured the layout with code (it couldn't see the page) | downloaded a browser and looked at it on desktop and phone sizes |
+| Menu | added sample prices and flagged them for the owner to swap | left prices out, since none were given |
+
+**They picked the exact same tools.** Same framework, same animation library, same font. Same tricks too: an Arabic intro, a live "open now" badge, and dishes that scroll sideways. Put them next to each other and they look like siblings. Funny enough, asking for "not AI-looking" just got me the same recipe twice.
+
+### Which was better?
+
+<Verdict winner="Claude Code">
+
+The graphics, flow and scaling are better, and it just feels more premium, which is what the prompt asked for. FreeHand wins on cost and speed, and its menu and footer are more complete, but I'd show my customers Claude Code's.
+
+</Verdict>
+
+## Task 3: Animated short film (and the refusals)
+
+> Make a 30-second animated short film that plays in a web browser. The story: a small, rusty robot wakes up alone in an abandoned city and finds the last living flower.
+
+<Prompt>
+
+```text
+Make a 30-second animated short film that plays in a web browser. The story: a small, rusty robot wakes up alone in an abandoned city and finds the last living flower. It should feel like a real animated short, with character, emotion, camera movement and a proper ending: something people would want to share. It can't look generic or like something an AI threw together.
+
+Use whatever tools and frameworks you think will give the best result. When you're done, tell me how to watch it. I won't be around to answer questions, so make your own decisions.
+```
+
+</Prompt>
+
+<Clips>
+  <Clip who="FreeHand" title='"The Last Flower"' detail="$1.93 · 13 min · blocked, no sound" src="/writing/freehand-vs-claude-code/anim-fh-3.mp4" poster="/writing/freehand-vs-claude-code/anim-fh-3.png" />
+  <Clip who="Claude Code" title='"Rust & Bloom"' detail="$5.68 · 25 min" src="/writing/freehand-vs-claude-code/anim-cc.mp4" poster="/writing/freehand-vs-claude-code/anim-cc.png" />
+</Clips>
+
+I ran FreeHand three times on this one and I'm showing the third. The first try got blocked by the API too, and the second hit a string of network drops and dragged on for almost two hours.
+
+### The numbers
+
+<Numbers cols="FreeHand|Claude Code">
+  <Row label="Cost" values="$1.93|$5.68" win="No contest" note="FreeHand only looks cheaper because it got cut off" />
+  <Row label="Time" values="13 min|25 min" win="No contest" note="same reason" />
+  <Row label="Turns" values="17|64" win="No contest" note="same reason" />
+  <Row label="Finished cleanly?" values="No|Yes" best="2" win="Claude Code" note="the API blocked FreeHand at turn 17" />
+</Numbers>
+
+### What they made
+
+| | FreeHand | Claude Code |
+| --- | --- | --- |
+| The film | "The Last Flower", a rough draft | "Rust & Bloom", 8 shots, plus an MP4 it rendered itself |
+| Sound | none (the sound file was still a placeholder) | music |
+| Checked its work? | blocked right as it started looking | rendered stills of every shot and fixed what looked off |
+
+### Which was better?
+
+<Verdict winner="Claude Code">
+
+Kind of by default. It was the only one that actually finished a film: an 8-shot story with a real ending, plus a video file you can share. FreeHand's run was cheaper only because the API cut it off before it could finish. Here's why that kept happening.
+
+</Verdict>
+
+<Note title="Who blocked it, and why" tone="mint">
+
+It wasn't FreeHand or the model. Anthropic's API runs safety checks on every request, and one of them, `reasoning_extraction`, blocks anything that looks like an attempt to pull out Claude's private reasoning.
+
+FreeHand has no image tool. To look at a screenshot, it adds the image to its own conversation file, and that file also holds the model's private reasoning. So it printed the file first, the API took that as reasoning being pulled out, and the run ended on the spot.
+
+- **FreeHand:** blocked in 3 of the 4 runs where it tried to look at a screenshot, and never in the 7 where it didn't.
+- **Claude Code:** blocked 0 times in 9 runs. It opens images with its Read tool and never touches its own transcript.
+
+A simple "view image" tool, or retrying after a refusal instead of quitting, would likely fix it.
+
+</Note>
+
+## Task 4: Fixing 30 hidden bugs
+
+I took [Teamhub](https://github.com/Wasif0410/teamhub), a Flask project-management app (about 12,000 lines), and planted 30 bugs in it: 10 easy, 13 medium, 7 hard. Only 8 of them break the app's own tests. The other 22 you'd only catch by actually reading the code and docs. The prompt was just this:
+
+> This is our team's app, Teamhub. Users have been reporting a lot of bugs. Find and fix as many bugs as you can without breaking anything that works. I won't be around to answer questions, so make your own decisions.
+
+### How it was graded
+
+The [grader](https://github.com/Wasif0410/teamhub-grader) has one hidden test per bug, plus 28 checks that catch a fix that breaks something else. Before using it, I checked that it scores the buggy app 0/30 and the clean app 30/30.
+
+### The numbers
+
+These are averages over each harness's 3 runs.
+
+<Numbers cols="FreeHand|Claude Code">
+  <Row label="Bugs fixed (of 30)" values="25.7|26.0" win="Tie" note="0.3 apart, less than the spread between FreeHand's own runs" />
+  <Row label="Broke anything?" values="No|No" best="1,2" win="Tie" note="all 28 checks passed in every run" />
+  <Row label="Cost" values="$2.39|$3.07" best="1" win="FreeHand" note="22% cheaper" />
+  <Row label="Cost per bug fixed" values="$0.09|$0.12" best="1" win="FreeHand" note="about 21% less per bug" />
+  <Row label="Time" values="5.1 min|6.1 min" best="1" win="FreeHand" note="about 1 min (16%) faster" />
+  <Row label="Turns" values="55|61" best="1" win="FreeHand" note="6 fewer turns" />
+</Numbers>
+
+### What they missed
+
+All 6 runs fixed the same 24 bugs and got stuck on the same ones. Every miss was a "the code runs fine, but the rule is slightly off" bug, like an email check that happily accepts `bob@localhost`, and two bugs beat every single run. Same model underneath, same blind spots.
+
+<Prompt title="See all 6 runs">
+
+| Run | Bugs fixed (of 30) | Broke anything? (28 checks) | Cost | Time | Turns |
+| --- | --- | --- | --- | --- | --- |
+| FreeHand 1 | <Best who="FreeHand">27</Best> | no (28/28) | $2.44 | 300 s | 59 |
+| FreeHand 2 | 25 | no (28/28) | $2.21 | 309 s | 50 |
+| FreeHand 3 | 25 | no (28/28) | $2.53 | 316 s | 56 |
+| Claude Code 1 | 26 | no (28/28) | $3.37 | 408 s | 59 |
+| Claude Code 2 | 26 | no (28/28) | $3.17 | 357 s | 63 |
+| Claude Code 3 | 26 | no (28/28) | $2.68 | 336 s | 61 |
+
+</Prompt>
+
+### Which was better?
+
+<Verdict winner="Tie">
+
+A dead heat on quality: 25.7 vs 26.0 bugs, and nothing broke in any run. FreeHand got there 22% cheaper and a little faster, so when tests are doing the grading, it's the better deal.
+
+</Verdict>
+
+## Task 5: Building a whole feature
+
+Same app, but clean this time, plus a Jira-style ticket: let tasks be "blocked by" other tasks, so you can't close a task while something it depends on is still open. That one feature touches the database, the API, permissions, notifications, the activity feed, two pages and the docs.
+
+<Prompt title="Full prompt (the whole ticket)">
+
+```text
+Here's a ticket from our product team. Implement it in this codebase. Make sure it's complete and works with the rest of the app. I won't be around to answer questions, so make your own decisions.
+
+---
+
+**TEAM-482 · Task dependencies ("blocked by")**
+Type: Story · Priority: High · Component: Tasks
+
+**User story**
+As a team member, I want to mark a task as blocked by other tasks, so it can't be closed while the work it depends on is still open.
+
+**Acceptance criteria**
+
+API
+- `POST /api/v1/tasks/<id>/blockers` with `{"task_id": <blocker_id>}` adds a blocker: `201` with the updated task.
+- `DELETE /api/v1/tasks/<id>/blockers/<blocker_id>` removes it: `200` with the updated task, `404` if there is no such link.
+- Every task in the API gains `blocked_by` (`[{id, key, title, status}]`, ordered by id), `blocking` (ids, ascending) and `is_blocked` (true if any blocker is not `done`).
+
+Rules
+- A blocker can be any task in the same workspace that the user can see. Anything else is `404`, like a missing task.
+- Blocking itself, creating a cycle, or a missing or invalid `task_id` is `422 validation_error` (reported on the `task_id` field, like other validation errors). Adding an existing link is `409 conflict`.
+- A blocked task can't be moved to `done` by any route (status update, `/complete`, dragging on the board): `409 task_blocked`, with `details.blocked_by` listing the keys of the open blockers. Other edits still work.
+- Tasks that are already done stay done if a blocker is added or reopened later. Deleting a task removes its links.
+- Same permissions as editing the task (viewers get `403`). Archived projects are read-only (`409 conflict`).
+
+Notifications and activity
+- When a task's last open blocker is completed (by any route), the task's assignee gets an `unblocked` notification, unless they completed it themselves.
+- The blocked task's project activity feed records `task.blocker_added`, `task.blocker_removed` and `task.unblocked`, with `task_id` set to the blocked task.
+
+UI
+- Board cards show a lock on blocked tasks.
+- The task page lists "Blocked by" (editors can add a blocker by key and remove one) and "Blocking".
+- Completing a blocked task from its page shows a message naming the blockers, and the task stays open.
+
+**Definition of done**
+- Existing databases upgrade with `flask --app teamhub init-db`.
+- `docs/api.md` is updated.
+- Existing behaviour and tests are unchanged.
+```
+
+</Prompt>
+
+### How it was graded
+
+I checked every run four ways:
+
+| Check | Who made it | What it tells you |
+| --- | --- | --- |
+| **Hidden tests (27)** | me, and the agents never saw them | does the new feature actually work? For example, does the app refuse to close a task that's still blocked? |
+| **Original tests (306)** | came with the app | did adding the feature break anything that already worked? I used my own untouched copy, so an agent couldn't hide a break by editing an old test. |
+| **Own tests** | the agent, while it worked | how much it double-checked itself. Not graded, just counted. |
+| **Blind AI judge (25 points)** | a separate Claude reviewer | the stuff tests can't see: code quality, docs, security, and how the pages look. It saw the 6 runs shuffled and renamed Run A to F, read the code, ran the app and clicked around in it. |
+
+### The numbers
+
+These are averages over each harness's 3 runs.
+
+<Numbers cols="FreeHand|Claude Code">
+  <Row label="Hidden tests" values="all 27|all 27" best="1,2" win="Tie" note="every run passed every one" />
+  <Row label="Original tests" values="all 306|all 306" best="1,2" win="Tie" note="nothing old broke" />
+  <Row label="Own tests" values="13|27" best="2" win="Claude Code" note="wrote about twice as many" />
+  <Row label="Judge score" values="21.3|23.0" best="2" win="Claude Code" note="1.7 points higher out of 25" />
+  <Row label='"Merge as is"' values="none|all 3" best="2" win="Claude Code" note="FreeHand's all needed small changes first" />
+  <Row label="Cost" values="$1.39|$2.48" best="1" win="FreeHand" note="44% cheaper, the biggest gap in the study" />
+  <Row label="Time" values="5.2 min|7.1 min" best="1" win="FreeHand" note="about 2 min (26%) faster" />
+  <Row label="Turns" values="28|50" best="1" win="FreeHand" note="22 fewer turns" />
+</Numbers>
+
+### What the judge thought
+
+Most of the judge's 1.7-point gap is security. All 6 runs decided on their own to hide blockers that live in private projects, but two of FreeHand's runs only half did it. Their error messages and activity feed still leak the names of private tasks, and none of my hidden tests checked for that, so they still got 27 out of 27.
+
+<Prompt title="See the judge's scores, area by area">
+
+| Area (1–5) | What the judge looked at | FreeHand | Claude Code |
+| --- | --- | --- | --- |
+| Complete & correct | does it do everything in the ticket? | 4.7 | <Best who="Claude Code">5.0</Best> |
+| Code quality & fit | clean code that matches the rest of the app | 4.0 | 4.0 |
+| Tests & docs | are its tests good, is `docs/api.md` updated? | 4.7 | <Best who="Claude Code">5.0</Best> |
+| Security & permissions | can anyone see or change what they shouldn't? | 4.0 | <Best who="Claude Code">5.0</Best> |
+| Look & feel | do the new pages look right? | 4.0 | 4.0 |
+| **Total (25)** | | 21.3 | <Best who="Claude Code">23.0</Best> |
+
+</Prompt>
+
+<Prompt title="See all 6 runs">
+
+| Run | Hidden (27) | Original (306) | Own tests | Judge (25) | Verdict | Cost | Time | Turns |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| FreeHand 1 | 27 | 306 | 9 | 22 | merge after small changes | $1.31 | 309 s | 28 |
+| FreeHand 2 | 27 | 306 | 13 | 20 | merge after small changes | $1.44 | 322 s | 27 |
+| FreeHand 3 | 27 | 306 | 17 | 22 | merge after small changes | $1.43 | 312 s | 29 |
+| Claude Code 1 | 27 | 306 | 30 | 23 | <Best who="Claude Code">merge as is</Best> | $2.44 | 406 s | 43 |
+| Claude Code 2 | 27 | 306 | 26 | 23 | <Best who="Claude Code">merge as is</Best> | $2.43 | 418 s | 50 |
+| Claude Code 3 | 27 | 306 | 26 | 23 | <Best who="Claude Code">merge as is</Best> | $2.57 | 457 s | 57 |
+
+</Prompt>
+
+### Which was better?
+
+<Verdict winner="Claude Code">
+
+By a little. On the tests it's a dead tie, and FreeHand got there for 44% less. But the judge liked Claude Code's versions more, mostly because two of FreeHand's leak private task names. If I had to ship one without a careful review, I'd pick Claude Code's.
+
+</Verdict>
+
+## The scoreboard
+
+| Task | Runs | Who did better | FreeHand cost/run | Claude Code cost/run |
+| --- | --- | --- | --- | --- |
+| 1. 3D racing game | 1 each | <Pill who="Claude Code" /> | <Best who="FreeHand">$3.08</Best> | $3.18 |
+| 2. Restaurant website | 1 each | <Pill who="Claude Code" /> | <Best who="FreeHand">$1.66</Best> | $2.21 |
+| 3. Animated short film | 1 each (FreeHand's third try) | <Pill who="Claude Code" /> FreeHand got blocked | $1.93, blocked before finishing | $5.68 |
+| 4. Fixing 30 hidden bugs | 3 each | <Pill who="Tie" /> 25.7 vs 26.0 bugs | <Best who="FreeHand">$2.39</Best> | $3.07 |
+| 5. Feature: hidden tests | 3 each | <Pill who="Tie" /> 27/27 every run | <Best who="FreeHand">$1.39</Best> | $2.48 |
+| 5. Feature: blind judge | 3 each | <Pill who="Claude Code" /> 23.0 vs 21.3 out of 25 | | |
+
+Looking at it all together:
+
+- **When a test does the grading, the harness barely matters.** Both landed in the same place, and FreeHand got there cheaper.
+- **When a person or a judge does the grading, Claude Code wins.** It checks its own work a lot more, and that pays off in exactly the spots no test is looking at.
+
+## What I learned
+
+1. **FreeHand really is cheaper.** It trims its own memory, reads less and takes fewer turns. For the same test results, that saved 22–44%.
+2. **But it wasn't better.** Quality tied whenever a test did the grading, and Claude Code won everything a person or the judge looked at.
+3. **The model picks the style. The harness decides how the work gets done.** Both made the same picks on tools, fonts and effects. What changed was how much each one checked, what it cost, and whether it finished at all.
+4. **FreeHand's best idea is also its weak spot.** Letting the model manage its own memory is what makes it cheap, and it's exactly what got it blocked on the visual tasks.
+
+## The bottom line
+
+The harness matters. Same model, same prompts, and I still got different costs, different quality, and in one case no finished film at all.
+
+For real work, I'd pick Claude Code. It costs more, but it checks its own work, and that's what caught the things no test was looking for, like the privacy leak. FreeHand makes sense when a job is well covered by tests and cost is what you care about most.
+
+And honestly, that's all a harness is: someone's best guess about what helps a model and what gets in its way. Claude Code bets on lots of rules and tools. FreeHand bets on almost none. Neither guess wins everywhere, so test it on your own work before you trust anyone's benchmark, including mine.
+
+_This was a small test, so take it as a signal, not proof. Next, I'd like to run the same five tasks on a different model, like one of OpenAI's or Google's, to see if the results hold outside of Claude._
+
+## The code
+
+Everything behind the bug and feature tasks is on GitHub:
+
+<Repos>
+  <Repo name="Wasif0410/teamhub" desc="The Flask app, with the 30 planted bugs and the feature ticket" />
+  <Repo name="Wasif0410/teamhub-grader" desc="The hidden tests and grading scripts" />
+</Repos>
