@@ -4,8 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SketchArrow, SketchBolt, SketchStar } from "@/components/ui/Doodles";
 import { SketchTitle } from "@/components/ui/SketchTitle";
 import { FeaturedPost } from "@/components/writing/FeaturedPost";
-import { WritingList } from "@/components/writing/WritingList";
-import { getFeaturedPost, getListedPosts } from "@/lib/posts";
+import { getReadablePosts } from "@/lib/posts";
 
 const description =
   "Studies, notes and experiments by Wasif Saeed on AI agents, language models and building software.";
@@ -18,11 +17,8 @@ export const metadata: Metadata = {
 };
 
 export default function WritingPage() {
-  const posts = getListedPosts();
-  const featured = getFeaturedPost();
-  const readable = posts.filter((post) => post.hasPage).length;
-  const upcoming = posts.length - readable;
-  const rest = posts.filter((post) => post.slug !== featured?.slug);
+  // Only posts with a page are shown here, each as a big card, newest first.
+  const posts = getReadablePosts();
 
   return (
     <PageShell>
@@ -40,13 +36,8 @@ export default function WritingPage() {
             </p>
             <ul className="writing-page-stats" aria-label="At a glance">
               <li className="writing-page-stat tone-sun">
-                <span className="writing-page-stat-value">{readable}</span> to read
+                <span className="writing-page-stat-value">{posts.length}</span> to read
               </li>
-              {upcoming > 0 ? (
-                <li className="writing-page-stat tone-sky">
-                  <span className="writing-page-stat-value">{upcoming}</span> coming soon
-                </li>
-              ) : null}
             </ul>
             <SketchArrow className="writing-page-arrow" />
           </Reveal>
@@ -55,20 +46,11 @@ export default function WritingPage() {
 
       <section className="page-section writing-page-list" aria-label="All writing">
         <div className="page-container">
-          {featured ? (
-            <Reveal className="writing-feature-wrap">
-              <FeaturedPost post={featured} />
+          {posts.map((post, index) => (
+            <Reveal key={post.slug} className="writing-feature-wrap">
+              <FeaturedPost post={post} badge={index === 0 ? "Latest post" : null} />
             </Reveal>
-          ) : null}
-
-          {rest.length > 0 ? (
-            <section className="writing-archive" aria-labelledby="writing-archive-heading">
-              <h2 id="writing-archive-heading" className="writing-archive-heading">
-                {featured ? "More writing" : "All writing"}
-              </h2>
-              <WritingList posts={rest} startAt={featured ? 2 : 1} />
-            </section>
-          ) : null}
+          ))}
 
           {posts.length === 0 ? <p className="toon-copy writing-empty">The first post is on its way.</p> : null}
         </div>
